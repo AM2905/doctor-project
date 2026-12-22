@@ -1,3 +1,9 @@
+:root {
+    --color-navy: #2a5277;
+    --color-white: #fbfcff;
+    --font-main: "Yarden AlefAlefAlef", "Yarden_AlefAlefAlef", Arial, sans-serif;
+}
+
 html,
 body {
     margin: 0 auto;

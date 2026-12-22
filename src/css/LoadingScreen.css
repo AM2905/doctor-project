@@ -1,0 +1,35 @@
+.loading-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    /* In Figma the icon starts 358px down a 986px tall screen */
+    padding-top: 36.3vh;
+    padding-top: 36.3dvh;
+    border: none;
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    font-family: var(--font-main);
+    cursor: pointer;
+}
+
+.loading-screen:focus-visible {
+    outline: 3px solid var(--color-white);
+    outline-offset: -8px;
+}
+
+.loading-screen__icon {
+    /* The icon sits 6px right of center in Figma */
+    position: relative;
+    left: 6px;
+}
+
+.loading-screen__text {
+    display: flex;
+    align-items: center;
+    height: 55px;
+    margin-top: 14px;
+    font-size: 20px;
+}
