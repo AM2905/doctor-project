@@ -6,7 +6,6 @@
 
 .stage {
     position: relative;
-    width: 439px;
     height: 986px;
     overflow: clip;
     background: #fff;
@@ -15,6 +14,31 @@
 
 .abs {
     position: absolute;
+}
+
+/* A kept box has its own measurements, so everything inside is unscaled. */
+.keep > * {
+    --k: 1;
+    --f: 1;
+    --g: 1;
+}
+
+.group {
+    pointer-events: none;
+}
+
+.group > * {
+    pointer-events: auto;
+}
+
+.group--grow {
+    transform: scale(var(--g));
+}
+
+.backdrop {
+    left: 0;
+    width: 100%;
+    object-fit: cover;
 }
 
 h1.text,
@@ -52,6 +76,7 @@ h2.text {
     font: inherit;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation; /* no wait for a double tap */
 }
 
 .tap:disabled {
@@ -128,7 +153,7 @@ h2.text {
     content: "";
     position: absolute;
     top: calc(100% - 2px);
-    left: var(--tail, 200px);
+    left: calc(var(--k) * var(--tail, 200px));
     width: 80px;
     height: 48px;
     background: inherit;
@@ -159,12 +184,23 @@ h2.text {
 
 .wood {
     inset: 0;
-    background-size: 445px 303px;
+    background-size: calc(var(--k) * 445px) 303px;
     background-position: center 70px;
 }
 
-.glow {
-    animation: glow 1.4s ease-in-out infinite;
+.halo {
+    pointer-events: none;
+    animation: flash 1.5s ease-in-out infinite;
+}
+
+.glow-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 20px 7px rgb(10 150 255 / 85%);
+    pointer-events: none;
+    animation: flash 1.5s ease-in-out infinite;
 }
 
 .door-pulse {
@@ -174,9 +210,14 @@ h2.text {
     animation: pulse 1.4s ease-in-out infinite;
 }
 
-@keyframes glow {
-    50% {
-        filter: drop-shadow(0 0 14px rgb(10 160 255 / 95%));
+@keyframes flash {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    45%,
+    60% {
+        opacity: 1;
     }
 }
 
@@ -201,7 +242,7 @@ h2.text {
 /* ---------- Header ---------- */
 .dots {
     top: 27px;
-    left: 122px;
+    left: calc(var(--k) * 224.5px - 102.5px);
     display: flex;
     justify-content: space-between;
     width: 205px;
@@ -307,10 +348,6 @@ h2.text {
 .note {
     font-size: 21px;
     line-height: 1.15;
-}
-
-.note--next {
-    animation: glow 1.4s ease-in-out infinite;
 }
 
 .contact {
@@ -526,7 +563,7 @@ h2.text {
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 385px;
+    width: calc(var(--k) * 385px);
     padding: 46px 12px 14px;
     border-radius: 15px;
     text-align: center;
@@ -587,8 +624,8 @@ h2.text {
 /* ---------- Contacts ---------- */
 .contact-list {
     top: 362px;
-    left: 15px;
-    width: 408px;
+    left: calc(var(--k) * 15px);
+    width: calc(var(--k) * 408px);
     display: flex;
     flex-direction: column;
     gap: 9px;
@@ -755,10 +792,11 @@ h2.text {
 
 .commands {
     top: 170px;
-    left: 16px;
+    left: calc(var(--k) * 16px);
     display: grid;
-    grid-template-columns: repeat(3, 125px);
+    grid-template-columns: repeat(3, 1fr);
     gap: 13px 17px;
+    width: calc(var(--k) * 407px);
     list-style: none;
 }
 
@@ -821,41 +859,73 @@ h2.text {
     vertical-align: middle;
 }
 
+/* The notebook picture in two parts, so that it can be shorter than in the
+   evaluation station: the rings from its top, and the edge from its bottom. */
 .referral {
-    border-radius: 13px;
-    background: #fff;
+    background-repeat: no-repeat;
+    background-size: 100% 520px;
 }
 
-.referral ul {
+.referral__bottom {
+    background-position: bottom;
+}
+
+.referral__list {
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
-    height: 100%;
-    padding-inline-start: 58px;
-    color: #5d5d5d;
-    font-size: 15px;
+    list-style: none;
+}
+
+.referral__list li {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: 9px;
+    min-height: 0;
+    border-bottom: 1.5px solid #b9d2ee;
+    color: #127c89;
+    font-size: calc(var(--f) * 15px);
+    line-height: 1;
     text-align: start;
 }
 
-.referral__on {
-    color: #127c89;
+.referral__list li::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentcolor;
 }
 
-.referral__rings {
-    position: absolute;
-    inset-block: 12px;
-    right: -9px;
-    width: 30px;
-    background: radial-gradient(circle at 60% 40%, transparent 9px, #a5adb0 9.500px 13.500px, transparent 14px) 0 0 / 30px 50px;
+.referral__list .referral__empty {
+    color: #c3cfda;
+}
+
+.referral__list .referral__wrong {
+    color: #c62f2f;
+}
+
+.referral__list span {
+    animation: write 0.45s ease-out;
+}
+
+@keyframes write {
+    from {
+        clip-path: inset(-4px 0 -4px 100%);
+    }
+    to {
+        clip-path: inset(-4px 0 -4px 0);
+    }
 }
 
 .picks {
-    top: 551px;
-    left: 16px;
+    top: 596px;
+    left: calc(var(--k) * 16px);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 17px 12px;
-    width: 407px;
+    gap: 12px;
+    width: calc(var(--k) * 407px);
 }
 
 .picks .chip {

@@ -9,7 +9,7 @@ function TopBar({ onHome, onBack, right }) {
 
   return (
     <header>
-      <Art name="header-wave" at={[-19, -47, 465, 145]} />
+      <Art name="header-wave" at={[-19, -47, 465, 145]} stretch />
       <ol className="abs dots" aria-label="התקדמות בתחנות">
         {STATIONS.map((station, index) => {
           const isDone = done.includes(station.id);
@@ -26,12 +26,12 @@ function TopBar({ onHome, onBack, right }) {
         })}
       </ol>
       {onHome && (
-        <Tap at={[14, 16, 46, 44]} label="למסך הבית" className="round" onClick={onHome}>
+        <Tap keep at={[14, 16, 46, 44]} label="למסך הבית" className="round" onClick={onHome}>
           <Art name="icon-home" at={[0, 0, 46, 44]} />
         </Tap>
       )}
       {onBack && (
-        <Tap at={[378, 16, 44, 44]} label="חזרה" className="round" onClick={onBack}>
+        <Tap keep at={[378, 16, 44, 44]} label="חזרה" className="round" onClick={onBack}>
           <Art name="icon-back" at={[0, 0, 44, 44]} />
         </Tap>
       )}

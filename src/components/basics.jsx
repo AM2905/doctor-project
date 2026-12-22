@@ -2,22 +2,28 @@ import art from "./art";
 import boxes from "../data/artBoxes.json";
 import { onBackground } from "../onBackground";
 
-// `at` is [x, y, width, height], copied from the Figma frame.
-function place([left, top, width, height], rotate) {
+// `at` is [x, y, width, height], copied from the Figma frame. The stage can be
+// wider than in Figma (--k), so positions and widths grow with it. With `keep`,
+// the size stays as it is and only the middle moves. Everything inside a kept
+// box also keeps its own measurements.
+function place([left, top, width, height], rotate, keep) {
   return {
-    left,
+    left: keep ? `calc(var(--k) * ${left + width / 2}px - ${width / 2}px)` : wide(left),
     top,
-    width,
+    width: keep ? width : wide(width),
     height,
     transform: rotate ? `rotate(${rotate}deg)` : undefined,
   };
 }
 
-export function Box({ at, rotate, className = "", style, children, ...rest }) {
+const wide = (pixels) => `calc(var(--k) * ${pixels}px)`;
+const letters = (pixels) => (pixels ? `calc(var(--f) * ${pixels}px)` : undefined);
+
+export function Box({ at, rotate, keep, className = "", style, children, ...rest }) {
   return (
     <div
-      className={`abs ${className}`}
-      style={{ ...place(at, rotate), ...style }}
+      className={`abs ${keep ? "keep" : ""} ${className}`}
+      style={{ ...place(at, rotate, keep), ...style }}
       {...rest}
     >
       {children}
@@ -25,12 +31,33 @@ export function Box({ at, rotate, className = "", style, children, ...rest }) {
   );
 }
 
+// Pictures that belong together. They keep their places next to each other,
+// and with `grow` the whole group becomes larger on a wide stage.
+export function Group({ grow, center = 493, className = "", children }) {
+  return (
+    <Box at={[0, 0, 439, 986]} keep className={`group ${grow ? "group--grow" : ""} ${className}`} style={{ transformOrigin: `50% ${center}px` }}>
+      {children}
+    </Box>
+  );
+}
+
+// A background picture that always covers the full width.
+export function Backdrop({ name, top = 0, height = 986, focus = "50% 50%", className = "" }) {
+  return <img className={`abs backdrop ${className}`} src={art[name]} alt="" draggable="false" style={{ top, height, objectPosition: focus }} />;
+}
+
+// The blue light behind something that should be pressed. It is a ready-made
+// picture that only fades in and out, because phones do that reliably.
+export function Halo({ name, size: [width, height] }) {
+  return <Art name={`halo-${name}`} at={[-30, -30, width + 60, height + 60]} className="halo" />;
+}
+
 export function Text({ at, size, color, rotate, align = "center", as = "p", style, children }) {
   const Tag = as;
   return (
     <Tag
       className={`abs text text--${align}`}
-      style={{ ...place(at, rotate), fontSize: size, color, ...style }}
+      style={{ ...place(at, rotate), fontSize: letters(size), color, ...style }}
     >
       <span>{children}</span>
     </Tag>
@@ -38,8 +65,9 @@ export function Text({ at, size, color, rotate, align = "center", as = "p", styl
 }
 
 // Shows a picture from src/assets/art. Without `at`, it goes to its own place
-// in the Figma frame, which is stored in artBoxes.json. `move` shifts it.
-export function Art({ name, at = boxes[name], move = [0, 0], rotate, fit = "fill", alt = "", className = "", style }) {
+// in the Figma frame, which is stored in artBoxes.json. `move` shifts it, and
+// `stretch` makes it wider together with the stage.
+export function Art({ name, at = boxes[name], move = [0, 0], rotate, fit = "fill", alt = "", stretch, className = "", style }) {
   const [x, y, w, h] = at;
   return (
     <img
@@ -47,20 +75,21 @@ export function Art({ name, at = boxes[name], move = [0, 0], rotate, fit = "fill
       src={art[name]}
       alt={alt}
       draggable="false"
-      style={{ ...place([x + move[0], y + move[1], w, h], rotate), objectFit: fit, ...style }}
+      decoding="sync"
+      style={{ ...place([x + move[0], y + move[1], w, h], rotate, !stretch), objectFit: fit, ...style }}
     />
   );
 }
 
-export function Tap({ at, label, onClick, disabled, rotate, className = "", style, children, ...rest }) {
+export function Tap({ at, label, onClick, disabled, rotate, keep, className = "", style, children, ...rest }) {
   return (
     <button
       type="button"
-      className={`abs tap ${className}`}
+      className={`abs tap ${keep ? "keep" : ""} ${className}`}
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      style={{ ...place(at, rotate), ...style }}
+      style={{ ...place(at, rotate, keep), ...style }}
       {...rest}
     >
       {children}
@@ -74,7 +103,7 @@ export function Check({ at }) {
 
 export function NavyButton({ at = [18, 912, 165, 57], size = 28, onClick, children }) {
   return (
-    <Tap at={at} className="navy-button" style={{ fontSize: size }} onClick={onClick}>
+    <Tap at={at} className="navy-button" style={{ fontSize: letters(size) }} onClick={onClick}>
       {children}
     </Tap>
   );
@@ -83,7 +112,7 @@ export function NavyButton({ at = [18, 912, 165, 57], size = 28, onClick, childr
 // `to` is the side the arrow points to. In Hebrew, right goes back.
 export function ArrowButton({ at = [362, 910, 64, 64], to = "right", label, onClick, className = "" }) {
   return (
-    <Tap at={at} className={`round ${className}`} label={label ?? (to === "right" ? "חזרה" : "הבא")} onClick={onClick}>
+    <Tap at={at} keep className={`round ${className}`} label={label ?? (to === "right" ? "חזרה" : "הבא")} onClick={onClick}>
       <Art name="arrow-circle" at={[0, 0, at[2], at[3]]} rotate={to === "right" ? 0 : 180} />
     </Tap>
   );
@@ -91,7 +120,7 @@ export function ArrowButton({ at = [362, 910, 64, 64], to = "right", label, onCl
 
 export function CloseButton({ at, onClick }) {
   return (
-    <Tap at={at} label="סגירה" className="round" onClick={onClick}>
+    <Tap at={at} keep label="סגירה" className="round" onClick={onClick}>
       <Art name="icon-close" at={[0, 0, at[2], at[3]]} />
     </Tap>
   );
@@ -109,7 +138,7 @@ export function Modal({ at, shade = "rgb(42 82 119 / 77%)", children, label, onC
 }
 
 export function Corridor() {
-  return <Art name="corridor" at={[-78, -14, 563, 1000]} style={{ opacity: 0.69 }} />;
+  return <Backdrop name="corridor" focus="50% 60%" />;
 }
 
 export function Wood() {

@@ -1,5 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { Art, Box, Check, CloseButton, Modal, NavyButton, Tap, Text } from "../components/basics";
+import { Art, Box, Check, CloseButton, Halo, Modal, NavyButton, Tap, Text } from "../components/basics";
+import Office from "../components/Office";
+import Person from "../components/Person";
 import TopBar from "../components/TopBar";
 import { STATIONS } from "../data/stations";
 import { useProgress } from "../progress";
@@ -22,27 +24,27 @@ function Menu() {
 
   return (
     <main className="page-in">
-      <Art name="office" at={[-5, 0, 449, 786]} style={{ opacity: 0.47 }} />
-      <Art name="wood" at={[0, 568, 449, 306]} />
-      <Art name="wood" at={[-3, 758, 445, 303]} />
+      <Office />
+      <Art name="wood" at={[0, 568, 449, 306]} stretch />
+      <Art name="wood" at={[-3, 758, 445, 303]} stretch />
       <Box at={[65, 106, 319, 36]} className="white-card" />
       <Text at={[65, 106, 318, 36]} size={22} color="#263e53">
         {nextStation ? "- לחצו על האלמנט המהבהב -" : "עברתם על כל הנושאים!"}
       </Text>
       {SHADOWS.map((at) => (
-        <Box key={at.join()} at={at} style={{ borderRadius: "50%", background: "rgb(223 175 123 / 67%)" }} />
+        <Box key={at.join()} at={at} keep style={{ borderRadius: "50%", background: "rgb(223 175 123 / 67%)" }} />
       ))}
       {STATIONS.map((station) => {
         const item = DESK[station.id];
         const isDone = done.includes(station.id);
         const isNext = station === nextStation;
+        const size = item.at.slice(2);
         return (
-          <div key={station.id}>
-            <Tap at={item.at} label={station.title} disabled={!isDone && !isNext} className={isNext ? "glow" : ""} onClick={() => navigate(`/${station.id}`)}>
-              <Art name={item.art} at={[0, 0, item.at[2], item.at[3]]} />
-            </Tap>
-            {isDone && <Check at={item.check} />}
-          </div>
+          <Tap key={station.id} at={item.at} keep label={station.title} disabled={!isDone && !isNext} onClick={() => navigate(`/${station.id}`)}>
+            {isNext && <Halo name={item.art} size={size} />}
+            {item.art === "patient" ? <Person name="patient" at={[0, 0, ...size]} /> : <Art name={item.art} at={[0, 0, ...size]} />}
+            {isDone && <Check at={[item.check[0] - item.at[0], item.check[1] - item.at[1], 34, 36]} />}
+          </Tap>
         );
       })}
       <TopBar />
@@ -59,8 +61,8 @@ function Menu() {
             לחצו על הפריטים המהבהבים, והשלימו את כל חלקי הלמידה
           </Text>
           <Box at={[164, 768, 116, 36]} style={{ borderRadius: "50%", background: "rgb(199 169 150 / 39%)" }} />
-          <Box at={[147, 550, 167, 236]} style={{ overflow: "hidden" }}>
-            <Art name="doctor" at={[0, 0, 167, 357]} />
+          <Box at={[147, 550, 167, 236]} keep style={{ overflow: "hidden" }}>
+            <Person name="doctor" at={[0, 0, 167, 357]} />
           </Box>
           <CloseButton at={[36, 188, 46, 44]} onClick={welcome} />
         </Modal>

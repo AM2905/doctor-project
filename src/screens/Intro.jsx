@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import {
-  ArrowButton, Art, Box, Bulb, Check, CloseButton, Corridor, Modal, NavyButton, Tap, Text,
+  ArrowButton, Art, Box, Bulb, Check, CloseButton, Corridor, Group, Halo, Modal, NavyButton, Tap, Text,
 } from "../components/basics";
 import {
   APPLE_SLICES, COATS, DUTIES, GOALS, KNOWLEDGE, PLASTERS, POPULATIONS,
 } from "../data/intro";
 import boxes from "../data/artBoxes.json";
 import DoorPair from "../components/DoorPair";
+import Person from "../components/Person";
 
 const INK = "#263e53";
 const HINT = "#00c0ca";
@@ -36,7 +37,7 @@ function useOpened() {
 function Label({ art, at, children }) {
   return (
     <>
-      <Art name={art} at={at} />
+      <Art name={art} at={at} stretch />
       <Text at={at} size={18} color="#fff">{children}</Text>
     </>
   );
@@ -45,12 +46,8 @@ function Label({ art, at, children }) {
 function DoctorTalk({ children, next }) {
   return (
     <>
-      <Box at={[199, 800, 228, 54]} style={{ borderRadius: "50%", background: "rgb(199 169 150 / 54%)" }} />
-      {/* The picture is used twice, so that the head can move on its own. */}
-      <Box at={[194, 298, 260, 556]} className="soldier">
-        <Art name="doctor" at={[0, 0, 260, 556]} className="soldier__body" />
-        <Art name="doctor" at={[0, 0, 260, 556]} className="soldier__head" />
-      </Box>
+      <Box at={[199, 800, 228, 54]} keep style={{ borderRadius: "50%", background: "rgb(199 169 150 / 54%)" }} />
+      <Person name="doctor" at={[194, 298, 260, 556]} className="person--standing" />
       <Box at={[25, 91, 390, 177]} className="bubble" />
       <Text at={[60, 91, 333, 177]} size={19} color={INK}>{children}</Text>
       <ArrowButton at={[38, 202, 53, 53]} to="left" onClick={next} />
@@ -60,8 +57,8 @@ function DoctorTalk({ children, next }) {
 
 function DoctorBust({ at }) {
   return (
-    <Box at={at} style={{ overflow: "hidden" }}>
-      <Art name="doctor" at={[-6, 0, 180, 385]} />
+    <Box at={at} keep style={{ overflow: "hidden" }}>
+      <Person name="doctor" at={[-6, 0, 180, 385]} />
     </Box>
   );
 }
@@ -86,7 +83,7 @@ function Goals({ next }) {
         const [x, y, w, h] = goal.at;
         return (
           <div key={goal.title}>
-            <Art name={goal.art} at={goal.at} />
+            <Art name={goal.art} at={goal.at} stretch />
             <Text at={[x + 28, y + 14, w - 56, h - 28]} size={18} color={INK}>
               <strong className="goal-title">{goal.title}</strong>
               {goal.text}
@@ -116,18 +113,18 @@ function Plasters({ next, back }) {
         opened.includes(index) ? (
           <div key={item.text}>
             <Box at={[63, item.y, 268, 75]} style={{ background: item.color, borderRadius: 38 }} />
-            <Box at={[79, item.y + 11, 56, 54]} style={{ background: "#fff", border: `2px solid ${item.ring}`, borderRadius: "50%" }} />
+            <Box at={[79, item.y + 11, 56, 54]} keep style={{ background: "#fff", border: `2px solid ${item.ring}`, borderRadius: "50%" }} />
             <Art name={item.icon} at={[89, item.y + 18, 36, 40]} fit="contain" />
             <Text at={[142, item.y, 104, 75]} size={18} color={INK} align="start">{item.text}</Text>
             <Box at={[69, item.y, 327, 75]} className="plaster-cover">
-              <Art name="plaster" at={[0, 0, 327, 75]} />
+              <Art name="plaster" at={[0, 0, 327, 75]} stretch />
             </Box>
-            <Art name="plaster-peel" at={[256, item.y - 13, 144, 98]} className="plaster-peel" />
+            <Art name="plaster-peel" at={[256, item.y - 13, 144, 98]} className="plaster-peel" stretch />
             <Check at={[369, item.y - 5, 33, 34]} />
           </div>
         ) : (
           <Tap key={item.text} at={[69, item.y, 327, 75]} label={`פלסטר ${index + 1}`} style={{ borderRadius: 38, overflow: "hidden" }} onClick={() => open(index)}>
-            <Art name="plaster" at={[0, 0, 327, 75]} />
+            <Art name="plaster" at={[0, 0, 327, 75]} stretch />
           </Tap>
         )
       )}
@@ -156,11 +153,12 @@ function Populations({ next, back }) {
       <Box at={[15, 331, 414, 471]} className="panel" />
       {POPULATIONS.map((person) => (
         <div key={person.text}>
-          <Art name={person.art} />
+          <Person name={person.art} />
           <Label art={person.labelArt} at={person.label}>{person.text}</Label>
         </div>
       ))}
-      <Tap at={[185, 827, 86, 85]} label="מידע נוסף" className={seen ? "" : "glow"} onClick={() => { setShowing(true); setSeen(true); }}>
+      <Tap at={[185, 827, 86, 85]} label="מידע נוסף" keep onClick={() => { setShowing(true); setSeen(true); }}>
+        {!seen && <Halo name="icon-bulb" size={[86, 85]} />}
         <Bulb at={[0, 0, 86, 85]} />
       </Tap>
       {seen && <Check at={[247, 831, 33, 34]} />}
@@ -188,7 +186,7 @@ function Structure({ next, back }) {
   const line = { background: "#cdcdcd" };
   return (
     <>
-      <Art name="title-brush" />
+      <Art name="title-brush" stretch />
       <Text as="h1" at={[60, 53, 324, 53]} size={30} color="#2a5277">מערך התזונה בצה״ל</Text>
       <Box at={[16, 142, 407, 733]} className="panel" />
       <Box at={[34, 159, 376, 153]} className="strip" />
@@ -211,12 +209,12 @@ function Structure({ next, back }) {
           <Text at={[41, 619, 165, 50]} size={16} color="#000">ליווי יחידות בפיקודים ובזרועות</Text>
         </>
       )}
-      <Tap at={[62, 354, 319, 79]} className={level === 0 ? "glow" : ""} disabled={level > 0} onClick={() => setLevel(1)} style={{ background: "#b9e0f2", borderRadius: 16 }}>
+      <Tap at={[62, 354, 319, 79]} className={level === 0 ? "glow-box" : ""} disabled={level > 0} onClick={() => setLevel(1)} style={{ background: "#b9e0f2", borderRadius: 16 }}>
         <Art name="emblem" at={[12, 8, 66, 64]} />
         <Text as="span" at={[93, 0, 213, 79]} size={18} color="#000" align="start">{"ענף בריאות הצבא\nמפקדת קצין הרפואה הראשי"}</Text>
       </Tap>
       {level >= 1 && (
-        <Tap at={[140, 454, 169, 63]} className={level === 1 ? "glow" : ""} disabled={level > 1} onClick={() => setLevel(2)} style={{ background: "#098695", color: "#fff", borderRadius: 16, fontSize: 21 }}>
+        <Tap at={[140, 454, 169, 63]} className={level === 1 ? "glow-box" : ""} disabled={level > 1} onClick={() => setLevel(2)} style={{ background: "#098695", color: "#fff", borderRadius: 16, fontSize: 21 }}>
           מערך התזונה
         </Tap>
       )}
@@ -286,7 +284,7 @@ function Coats({ next, back }) {
         return (
           <div key={coat.title}>
             <Tap at={[46, coat.y - 1, 356, 304]} label={isOpen ? coat.title : `חלוק ${index + 1}`} disabled={isOpen} onClick={() => open(index)}>
-              <Art name={isOpen ? "coat-open" : "coat-closed"} at={[0, 0, 356, 304]} />
+              <Art name={isOpen ? "coat-open" : "coat-closed"} at={[0, 0, 356, 304]} stretch />
             </Tap>
             {isOpen && (
               <>
@@ -311,7 +309,7 @@ function Duties({ next, back }) {
     <>
       <Box at={[17, 37, 407, 832]} className="panel" />
       <Title size={24}>אוכלוסיות ייחודיות</Title>
-      <Art name="person-haredi" at={[88, 126, 114, 120]} />
+      <Person name="person-haredi" at={[88, 126, 114, 120]} />
       <Label art="label-narrow" at={[98, 250, 92, 40]}>חרדים</Label>
       <Art name="people-fighters" />
       <Label art="label-extra" at={[228, 250, 150, 40]}>לוחמים ולוחמות</Label>
@@ -337,6 +335,8 @@ function Duties({ next, back }) {
   );
 }
 
+const APPLES = [0, 1, 2, 3, 4, 5].map((number) => `apple-${number}`);
+
 function Apple({ next, back }) {
   const [count, setCount] = useState(0);
   const finished = count === APPLE_SLICES.length;
@@ -345,22 +345,28 @@ function Apple({ next, back }) {
       <Box at={[17, 37, 407, 862]} className="panel" />
       <Title size={19}>מה מקבל המטופל במרפאת התזונה?</Title>
       <Hint y={112}>לחצו על התפוח לגלות</Hint>
-      {count > 0 && <Text at={[16, 351, 407, 19]} size={19} color={INK}>הטיפול כולל:</Text>}
-      {APPLE_SLICES.slice(0, count).map((text, index) => {
-        const y = 379 + index * 97;
-        return (
-          <div key={text} className="drop-in">
-            <Art name="apple-slice" at={[75, y - 1, 286, 116]} />
-            <Box at={[130, y + 30, 175, 60]} style={{ background: "#fff3e1", borderRadius: 26 }} />
-            <Text at={[134, y + 30, 170, 60]} size={17} color={INK}>{text}</Text>
-            <Box at={[319, y + 47, 30, 30]} style={{ background: "#fffcf6", borderRadius: "50%" }} />
-            <Text at={[319, y + 47, 30, 30]} size={19} color="#ac1d00">{index + 1}</Text>
-          </div>
-        );
-      })}
-      <Tap at={boxes[`apple-${count}`]} label="תפוח" className={count === 0 ? "glow" : ""} disabled={finished} onClick={() => setCount(count + 1)}>
-        <Art name={`apple-${count}`} at={[0, 0, ...boxes[`apple-${count}`].slice(2)]} />
-      </Tap>
+      {/* Every slice and every apple is ready in advance, so a tap shows it at once. */}
+      <Group>
+        {count > 0 && <Text at={[16, 351, 407, 19]} size={19} color={INK}>הטיפול כולל:</Text>}
+        {APPLE_SLICES.map((text, index) => {
+          const y = 379 + index * 97;
+          return (
+            <div key={text} className={index < count ? "slice slice--shown" : "slice"} aria-hidden={index >= count}>
+              <Art name="apple-slice" at={[75, y - 1, 286, 116]} />
+              <Box at={[130, y + 30, 175, 60]} style={{ background: "#fff3e1", borderRadius: 26 }} />
+              <Text at={[134, y + 30, 170, 60]} size={17} color={INK}>{text}</Text>
+              <Box at={[319, y + 47, 30, 30]} style={{ background: "#fffcf6", borderRadius: "50%" }} />
+              <Text at={[319, y + 47, 30, 30]} size={19} color="#ac1d00">{index + 1}</Text>
+            </div>
+          );
+        })}
+        <Tap at={boxes[`apple-${count}`]} label="תפוח" disabled={finished} onClick={() => setCount(count + 1)}>
+          {count === 0 && <Halo name="apple-0" size={boxes["apple-0"].slice(2)} />}
+          {APPLES.map((name, index) => (
+            <Art key={name} name={name} at={[0, 0, ...boxes[name].slice(2)]} style={{ visibility: index === count ? "visible" : "hidden" }} />
+          ))}
+        </Tap>
+      </Group>
       <ArrowButton onClick={back} />
       {finished && <NavyButton onClick={next}>המשך</NavyButton>}
     </>

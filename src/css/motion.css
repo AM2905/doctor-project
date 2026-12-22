@@ -119,7 +119,13 @@
 /* ---------- Walking into the clinic: doors, zoom, slow fade ---------- */
 .entrance {
     inset: 0;
-    transform-origin: 223px 620px;
+    transform-origin: 51% 620px;
+}
+
+/* The whole picture grows until it covers a wider screen. */
+.scene {
+    transform-origin: 50% 620px !important;
+    transform: scale(var(--k));
 }
 
 .entrance--zoom {
@@ -146,21 +152,31 @@
     }
 }
 
-/* ---------- The soldier moves a little while talking ---------- */
-.soldier {
+/* ---------- The soldiers move a little in place ---------- */
+.person {
+    pointer-events: none;
+}
+
+.person__part {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.person--standing {
     transform-origin: 50% 98%;
     animation: sway 4.5s ease-in-out infinite;
 }
 
-.soldier__body {
-    clip-path: inset(14.5% 0 0 0);
+.person__body {
+    clip-path: inset(calc(var(--neck) - 1.5%) 0 0 0);
     transform-origin: 50% 100%;
     animation: breathe 3s ease-in-out infinite;
 }
 
-.soldier__head {
-    clip-path: inset(0 0 83.5% 0);
-    transform-origin: 42% 15.5%;
+.person__head {
+    clip-path: inset(0 0 calc(100% - var(--neck)) 0);
+    transform-origin: var(--across) var(--neck);
     animation: nod 3.6s ease-in-out infinite;
 }
 
@@ -217,7 +233,7 @@
         opacity: 1;
     }
     to {
-        clip-path: inset(0 0 0 200px);
+        clip-path: inset(0 0 0 61%);
         opacity: 0;
     }
 }
@@ -225,7 +241,7 @@
 @keyframes peel {
     from {
         opacity: 0;
-        transform: translateX(-190px) scaleX(0.35);
+        transform: translateX(calc(var(--k) * -190px)) scaleX(0.35);
     }
     20% {
         opacity: 1;
@@ -264,7 +280,7 @@
 
 .swipe__card {
     inset: 0;
-    transform-origin: 220px 492px;
+    transform-origin: 50% 492px;
     transition: transform 0.5s cubic-bezier(0.3, 0.8, 0.3, 1);
 }
 
@@ -430,16 +446,16 @@
 
 @keyframes fly-away {
     30% {
-        transform: translate(20px, -14px) rotate(4deg);
+        transform: translate(calc(var(--side) * -20px), -14px) rotate(calc(var(--side) * -4deg));
     }
     to {
-        transform: translate(-520px, -120px) rotate(-32deg);
+        transform: translate(calc(var(--side) * 560px), -120px) rotate(calc(var(--side) * 32deg));
     }
 }
 
 /* ---------- Phone ---------- */
 .ring {
-    animation: glow 1.4s ease-in-out infinite, ring 1.4s linear infinite;
+    animation: ring 1.4s linear infinite;
 }
 
 /* The video starts exactly over the ringing phone and slides to where the
@@ -450,7 +466,10 @@
     width: 480px;
     height: 480px;
     transform-origin: 0 0;
-    mask-image: linear-gradient(transparent, #000 5% 95%, transparent);
+    mask-image:
+        linear-gradient(transparent, #000 5% 95%, transparent),
+        linear-gradient(to right, transparent, #000 4% 96%, transparent);
+    mask-composite: intersect;
     animation: phone-slide 1.6s 1s ease-in-out both;
 }
 
@@ -481,7 +500,14 @@
 
 /* ---------- Practice ---------- */
 .question-in {
+    inset: 0;
+    transform-origin: 50% var(--middle, 50%);
+    pointer-events: none;
     animation: question-in 0.4s ease-out;
+}
+
+.question-in > * {
+    pointer-events: auto;
 }
 
 .option--right {
@@ -507,7 +533,28 @@
 @keyframes question-in {
     from {
         opacity: 0;
-        transform: translateX(-60px);
+        transform: scale(0.72);
+    }
+}
+
+/* The next patient comes in from the left while the previous one leaves. */
+.patient-in {
+    animation: patient-in 0.7s ease-out;
+}
+
+.patient-out {
+    animation: patient-out 0.6s ease-in both;
+}
+
+@keyframes patient-in {
+    from {
+        transform: translateX(-460px);
+    }
+}
+
+@keyframes patient-out {
+    to {
+        transform: translateX(520px);
     }
 }
 
@@ -525,6 +572,22 @@
     40%,
     80% {
         translate: 7px;
+    }
+}
+
+/* ---------- Apple ---------- */
+.slice {
+    visibility: hidden;
+}
+
+.slice--shown {
+    visibility: visible;
+    animation: slice-in 0.2s ease-out;
+}
+
+@keyframes slice-in {
+    from {
+        transform: translateY(-14px);
     }
 }
 

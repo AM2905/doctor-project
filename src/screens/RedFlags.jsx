@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowButton, Art, Box, Check, CloseButton, Modal, NavyButton, Tap, Text, Wood } from "../components/basics";
+import { ArrowButton, Art, Box, Check, CloseButton, Group, Halo, Modal, NavyButton, Tap, Text, Wood } from "../components/basics";
+import Person from "../components/Person";
 import TopBar from "../components/TopBar";
 import boxes from "../data/artBoxes.json";
 import { FLAGS, NOTES } from "../data/redFlags";
@@ -34,6 +35,9 @@ function StickyNote({ number }) {
 
 const FLY_TIME = 650;
 
+// One note flies to the left, the next one to the right.
+const sideOf = (number) => ({ "--side": number % 2 ? 1 : -1 });
+
 // The stack of sticky notes. A click throws the top note off to the side.
 function NoteStack({ onFinish }) {
   const after = useAfter();
@@ -60,18 +64,20 @@ function NoteStack({ onFinish }) {
       <Text as="h1" at={[-1, 200, 439, 38]} size={28} color="#562e21">דגשים קליניים</Text>
       <Box at={[89, 240, 262, 20]} className="white-card" style={{ borderRadius: 4 }} />
       <Text at={[26, 231, 387, 38]} size={20} color="#562e21">לחצו על הפתקים בשביל ללמוד</Text>
-      {NOTES.map((item, index) => index + 1 > page && <Art key={item.title} name={`note-${index + 1}`} />).reverse()}
-      <Tap key={page} at={[40, 305, 360, 375]} label={isLast ? undefined : "לפתק הבא"} disabled={isLast} className={returned ? "note-return" : ""} onClick={next}>
-        <StickyNote number={page} />
-      </Tap>
-      {flying !== null && (
-        <Box key={`flying-${flying}`} at={[40, 305, 360, 375]} className="note-fly" aria-hidden="true">
-          <StickyNote number={flying} />
-        </Box>
-      )}
-      {NOTES.map((item, index) => (
-        <Box key={item.title} at={[266 - index * 15.5, 706, 11, 11]} style={{ borderRadius: "50%", background: index + 1 === page ? "#d29a5b" : "#fffdfd" }} />
-      ))}
+      <Group grow center={300}>
+        {NOTES.map((item, index) => index + 1 > page && <Art key={item.title} name={`note-${index + 1}`} />).reverse()}
+        <Tap key={page} at={[40, 305, 360, 375]} label={isLast ? undefined : "לפתק הבא"} disabled={isLast} className={returned ? "note-return" : ""} style={sideOf(page)} onClick={next}>
+          <StickyNote number={page} />
+        </Tap>
+        {flying !== null && (
+          <Box key={`flying-${flying}`} at={[40, 305, 360, 375]} className="note-fly" aria-hidden="true" style={sideOf(flying)}>
+            <StickyNote number={flying} />
+          </Box>
+        )}
+        {NOTES.map((item, index) => (
+          <Box key={item.title} at={[266 - index * 15.5, 706, 11, 11]} style={{ borderRadius: "50%", background: index + 1 === page ? "#d29a5b" : "#fffdfd" }} />
+        ))}
+      </Group>
       {page > 0 && <ArrowButton at={[347, 895, 64, 64]} onClick={back} />}
       {isLast && <NavyButton onClick={onFinish}>המשך</NavyButton>}
     </>
@@ -136,13 +142,12 @@ function FlagBoard({ onFinish }) {
         const at = boxes[`flag-${index + 1}`];
         const [x, y, w, h] = flag.label;
         return (
-          <div key={flag.title}>
-            <Tap at={at} label={flag.title} className={index === 0 && !seen.length ? "glow" : ""} onClick={() => show(index)}>
-              <Art name={`flag-${index + 1}`} at={[0, 0, at[2], at[3]]} />
-              <Text as="span" at={[x - at[0], y - at[1], w, h]} size={21} color={flag.theme.ink} rotate={flag.rotate} style={{ lineHeight: 1.12 }}>{flag.title}</Text>
-            </Tap>
-            {seen.includes(index) && <Check at={[...flag.check, 34, 36]} />}
-          </div>
+          <Tap key={flag.title} at={at} keep label={flag.title} onClick={() => show(index)}>
+            {index === 0 && !seen.length && <Halo name="flag-1" size={at.slice(2)} />}
+            <Art name={`flag-${index + 1}`} at={[0, 0, at[2], at[3]]} />
+            <Text as="span" at={[x - at[0], y - at[1], w, h]} size={21} color={flag.theme.ink} rotate={flag.rotate} style={{ lineHeight: 1.12 }}>{flag.title}</Text>
+            {seen.includes(index) && <Check at={[flag.check[0] - at[0], flag.check[1] - at[1], 34, 36]} />}
+          </Tap>
         );
       })}
       {seen.length === FLAGS.length && open === null && <NavyButton onClick={onFinish}>המשך</NavyButton>}
@@ -169,7 +174,7 @@ function RedFlags() {
       {part === "notes" ? <NoteStack onFinish={() => setPart("board")} /> : <FlagBoard onFinish={finish} />}
       {showIntro && (
         <Modal at={[22, 149, 397, 670]} label="לפני שמתחילים" onClose={() => setShowIntro(false)}>
-          <Art name="doctor-idea" move={[0, -23]} />
+          <Person name="doctor-idea" move={[0, -23]} />
           <Text at={[66, 430, 311, 92]} size={24} color="#263e53">הפניה לתזונאית אינה מחליפה בירור רפואי, כאשר קיימים סימני אזהרה.</Text>
           <Box at={[46, 532, 354, 185]} className="note-box" />
           <Text at={[62, 532, 322, 185]} size={21} color="#213d47">

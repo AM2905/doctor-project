@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Art, Box, Check, NavyButton, Tap, Text, Wood } from "../components/basics";
+import { Art, Box, Check, Group, Halo, NavyButton, Tap, Text, Wood } from "../components/basics";
 import TopBar from "../components/TopBar";
 import { AREAS, CLINICS, COMMANDS, CONTACTS, FIELDS, FIELD_COLORS } from "../data/contacts";
 import { motionTime } from "../motion";
@@ -28,16 +28,18 @@ function Ringing({ onAnswer }) {
 
   if (answering) {
     return (
-      <video
-        className="abs phone-video"
-        src={getPhoneVideo()}
-        autoPlay
-        muted
-        playsInline
-        onTimeUpdate={(event) => event.currentTarget.currentTime >= VIDEO_END && onAnswer()}
-        onEnded={onAnswer}
-        onError={onAnswer}
-      />
+      <Group>
+        <video
+          className="abs phone-video"
+          src={getPhoneVideo()}
+          autoPlay
+          muted
+          playsInline
+          onTimeUpdate={(event) => event.currentTarget.currentTime >= VIDEO_END && onAnswer()}
+          onEnded={onAnswer}
+          onError={onAnswer}
+        />
+      </Group>
     );
   }
 
@@ -45,8 +47,9 @@ function Ringing({ onAnswer }) {
     <>
       <Box at={[63, 116, 319, 36]} className="white-card" />
       <Text at={[63, 116, 318, 36]} size={22} color="#263e53">- תענו לטלפון -</Text>
-      <Tap at={[84, 320, 272, 286]} label="מענה לטלפון" className="glow ring" onClick={answer}>
+      <Tap at={[84, 320, 272, 286]} keep label="מענה לטלפון" className="ring" onClick={answer}>
         <Art name="phone-top" at={[0, 0, 272, 286]} />
+        <Halo name="phone-top" size={[272, 286]} />
       </Tap>
     </>
   );
@@ -55,8 +58,10 @@ function Ringing({ onAnswer }) {
 function Answered({ onNext }) {
   return (
     <>
-      <Art name="phone-base" />
-      <Art name="handset" className="fade-in" />
+      <Group>
+        <Art name="phone-base" />
+        <Art name="handset" className="fade-in" />
+      </Group>
       <NavyButton onClick={onNext}>המשך</NavyButton>
     </>
   );

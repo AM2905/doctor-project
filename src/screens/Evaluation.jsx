@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Art, Box, Modal, NavyButton, Tap, Text, Wood } from "../components/basics";
 import art from "../components/art";
+import Person from "../components/Person";
 import TopBar from "../components/TopBar";
 import boxes from "../data/artBoxes.json";
 import { BASIC_QUESTIONS, FOCUSED } from "../data/evaluation";
@@ -18,7 +19,7 @@ function Questions({ list, top, gap }) {
     const y = top + index * gap;
     return (
       <div key={question}>
-        <Box at={[354, y + 14, 25, 26]} style={{ border: `3px solid ${NAVY}` }} />
+        <Box at={[354, y + 14, 25, 26]} keep style={{ border: `3px solid ${NAVY}` }} />
         <Text at={[57, y, 280, 56]} size={17} color={NAVY} align="start">{typeof question === "string" && question}</Text>
         {index < list.length - 1 && <Box at={[112, y + gap - 9, 215, 1]} style={{ background: "#c0c0c0" }} />}
       </div>
@@ -45,7 +46,7 @@ function PageText({ page, active }) {
         <Text as="h1" at={[88, 285, 271, 63]} size={24} color={NAVY}>
           {"שאלות בסיסיות -\n"}<small className="sub">לכל מטופל</small>
         </Text>
-        <Art name="underline-short" />
+        <Art name="underline-short" stretch />
         <Questions list={BASIC_QUESTIONS} top={366} gap={71} />
       </>
     );
@@ -56,7 +57,7 @@ function PageText({ page, active }) {
         {topic ? "שאלות ממוקדות -\n" : "שאלות ממוקדות"}
         {topic && <small className="sub">{topic.title}</small>}
       </Text>
-      {topic && <Art name="underline-short" at={[138, 356, 170, 10]} />}
+      {topic && <Art name="underline-short" at={[138, 356, 170, 10]} stretch />}
       <Questions list={topic ? topic.questions : EMPTY_LINES} top={393} gap={73} />
     </>
   );
@@ -73,11 +74,11 @@ function TurningSheet({ direction, children }) {
       aria-hidden="true"
       style={{
         backgroundImage: `url(${art.notebook})`,
-        backgroundSize: `${width}px ${height}px`,
-        backgroundPosition: `${left - x}px ${top - y}px`,
+        backgroundSize: `calc(var(--k) * ${width}px) ${height}px`,
+        backgroundPosition: `calc(var(--k) * ${left - x}px) ${top - y}px`,
       }}
     >
-      <div className="abs" style={{ left: -x, top: -y }}>{children}</div>
+      <div className="abs" style={{ left: `calc(var(--k) * ${-x}px)`, top: -y }}>{children}</div>
     </Box>
   );
 }
@@ -118,7 +119,7 @@ function Evaluation() {
     <main className="page-in">
       <Wood />
       <div className="abs notebook" style={{ transform: `translateY(${page === 2 ? 50 : 0}px)` }}>
-        <Art name="notebook" />
+        <Art name="notebook" stretch />
         <PageText {...under} />
         {sheet && (
           <TurningSheet key={`${sheet.page}-${sheet.active}`} direction={turn.direction}>
@@ -154,7 +155,7 @@ function Evaluation() {
 
       {showTip && (
         <Modal at={[22, 149, 397, 670]} label="לזכור" onClose={() => setShowTip(false)}>
-          <Art name="doctor-idea" />
+          <Person name="doctor-idea" />
           <Text at={[66, 460, 311, 80]} size={24} color="#263e53">שאלות פתוחות ולא שיפוטיות מעודדות תשובות כנות.</Text>
           <Box at={[46, 559, 354, 127]} className="note-box" />
           <Text at={[66, 559, 314, 127]} size={21} color="#213d47">

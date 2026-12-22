@@ -26,8 +26,12 @@ export function useDrag(axis, onEnd) {
   const [dragging, setDragging] = useState(false);
   const position = (event) => (axis === "x" ? event.clientX : event.clientY);
   // The stage is scaled, so screen pixels are converted to design pixels.
-  const distance = (event) =>
-    ((position(event) - start.current.at) * STAGE_WIDTH) / event.currentTarget.getBoundingClientRect().width;
+  // Sideways also counts for a stage that is wider than the design.
+  const distance = (event) => {
+    const element = event.currentTarget;
+    const width = axis === "x" ? STAGE_WIDTH : element.offsetWidth;
+    return ((position(event) - start.current.at) * width) / element.getBoundingClientRect().width;
+  };
 
   function finish(event, cancelled) {
     if (!start.current) return;

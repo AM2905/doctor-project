@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Art, Box, Check, CloseButton, Modal, NavyButton, Tap, Text, Wood } from "../components/basics";
+import { Art, Box, Check, CloseButton, Group, Modal, NavyButton, Tap, Text, Wood } from "../components/basics";
+import Person from "../components/Person";
 import TopBar from "../components/TopBar";
 import { APPS, LAB_CARDS } from "../data/howToRefer";
 import boxes from "../data/artBoxes.json";
@@ -18,7 +19,7 @@ function Window({ app, closing, children, onClose }) {
       <Box at={[0, 0, 439, 986]} className={closing ? "fade-out" : "fade-in"} style={{ background: "rgb(126 126 126 / 80%)" }} />
       <div
         className={`abs launch ${closing ? "launch--closing" : ""}`}
-        style={{ transformOrigin: `${x + width / 2}px ${y + height / 2}px` }}
+        style={{ transformOrigin: `calc(var(--k) * ${x + width / 2}px) ${y + height / 2}px` }}
         role="dialog"
         aria-label={app.title}
         onClick={onBackground(onClose)}
@@ -38,6 +39,7 @@ function Window({ app, closing, children, onClose }) {
 const BODY = [23, 170, 399, 775]; // the window without its title
 const TRACK_TOP = 193;
 const TRACK_STEP = 91.5;
+const STEP_TIME = 500; // how long the wheel turns, in milliseconds
 const DRAG_STEP = 170; // how far to drag for one full step
 
 // The pictures sit on a wheel, 71 degrees apart. `away` is 0 for the current
@@ -46,7 +48,7 @@ function wheelStyle(away) {
   const angle = -133 - 71 * away;
   const side = Math.min(1, Math.abs(away));
   return {
-    transform: `rotate(${angle}deg) translateX(${163 - 20 * side}px) rotate(${-angle}deg) scale(${1 - 0.43 * side})`,
+    transform: `rotate(${angle}deg) translateX(calc(var(--k) * ${163 - 20 * side}px)) rotate(${-angle}deg) scale(${1 - 0.43 * side})`,
     opacity: Math.max(0, Math.min(1, 2 - Math.abs(away))),
   };
 }
@@ -56,46 +58,64 @@ function StepsWindow({ app, closing, onClose, onFinish }) {
   const [index, setIndex] = useState(0);
   const [bar, setBar] = useState(null); // the position while the side bar is dragged
   const lastWheel = useRef(0);
+  const lastStep = useRef(-Infinity);
+  const barStart = useRef(0);
   const last = app.steps.length - 1;
   const step = app.steps[index];
   const clamp = (value) => Math.max(0, Math.min(last, value));
-  const go = (next) => setIndex(clamp(next));
+
+  // Only one step at a time, and only after the wheel has stopped turning.
+  function go(direction) {
+    const now = performance.now();
+    if (now - lastStep.current < STEP_TIME) return;
+    lastStep.current = now;
+    setIndex((current) => clamp(current + direction));
+  }
 
   const { offset, dragging, handlers } = useDrag("y", (distance) => {
-    if (Math.abs(distance) > 40) go(index - Math.sign(distance) * Math.max(1, Math.round(Math.abs(distance) / DRAG_STEP)));
+    if (Math.abs(distance) > 40) go(-Math.sign(distance));
   });
-  const position = bar ?? Math.max(-0.25, Math.min(last + 0.25, index - offset / DRAG_STEP));
+  const position = bar ?? Math.max(-0.25, Math.min(last + 0.25, index - Math.max(-1, Math.min(1, offset / DRAG_STEP))));
   const moving = dragging || bar !== null;
 
+  // A touchpad keeps sending events after the fingers stop, so a new step
+  // needs a short pause first.
   function wheel(event) {
-    if (event.timeStamp - lastWheel.current < 550 || Math.abs(event.deltaY) < 8) return;
+    const paused = event.timeStamp - lastWheel.current > 160;
     lastWheel.current = event.timeStamp;
-    go(index + Math.sign(event.deltaY));
+    if (paused && event.deltaY) go(Math.sign(event.deltaY));
   }
 
   function key(event) {
-    if (event.key === "ArrowDown") go(index + 1);
-    if (event.key === "ArrowUp") go(index - 1);
+    if (event.key === "ArrowDown") go(1);
+    if (event.key === "ArrowUp") go(-1);
   }
 
+  // The side bar also moves one step for each drag.
   function dragBar(event) {
-    if (event.type === "pointerdown") event.currentTarget.setPointerCapture(event.pointerId);
-    else if (bar === null) return;
+    if (event.type === "pointerdown") {
+      event.currentTarget.setPointerCapture(event.pointerId);
+      barStart.current = event.clientY;
+    } else if (bar === null) return;
     event.stopPropagation();
     const box = event.currentTarget.getBoundingClientRect();
-    const next = clamp((((event.clientY - box.top) / box.height) * 407 - 20) / TRACK_STEP);
-    setBar(next);
-    setIndex(Math.round(next));
+    const moved = (((event.clientY - barStart.current) / box.height) * 407) / TRACK_STEP;
+    setBar(clamp(index + Math.max(-1, Math.min(1, moved))));
+  }
+
+  function dropBar() {
+    if (Math.abs(bar - index) > 0.3) go(Math.sign(bar - index));
+    setBar(null);
   }
 
   return (
     <Window app={app} closing={closing} onClose={onClose}>
       <div className={`abs wheel-area ${moving ? "wheel-area--dragging" : ""}`} onWheel={wheel} {...handlers}>
-        <Tap at={[23, 170, 365, 700]} label={index === last ? "השלב האחרון" : "לשלב הבא"} className="scroll-area" onKeyDown={key} onClick={() => go(index + 1)} />
+        <Tap at={[23, 170, 365, 700]} label={index === last ? "השלב האחרון" : "לשלב הבא"} className="scroll-area" onKeyDown={key} onClick={() => go(1)} />
         <Box at={BODY} className="wheel-window">
-          <Box at={[216, 599, 215, 215]} className="wheel" style={{ backgroundColor: app.color, transform: `rotate(${71 * position}deg)` }} />
+          <Box at={[216, 599, 215, 215]} keep className="wheel" style={{ backgroundColor: app.color, transform: `rotate(${71 * position}deg)` }} />
           {app.steps.map((item, i) => (
-            <Box key={item.text} at={[217, 600, 212, 212]} className="wheel__picture" style={wheelStyle(i - position)}>
+            <Box key={item.text} at={[217, 600, 212, 212]} keep className="wheel__picture" style={wheelStyle(i - position)}>
               <Art name={`${app.art}-${i + 1}`} at={[0, 0, 212, 206]} />
             </Box>
           ))}
@@ -110,13 +130,13 @@ function StepsWindow({ app, closing, onClose, onFinish }) {
             <Text at={[64, 350, 317, 230]} size={26} color="#000">{step.text}</Text>
           </div>
         </div>
-        {index > 0 && <Tap at={[352, 690, 70, 116]} label="לשלב הקודם" onClick={() => go(index - 1)} />}
+        {index > 0 && <Tap at={[352, 690, 70, 116]} label="לשלב הקודם" onClick={() => go(-1)} />}
         <Box
           at={[384, TRACK_TOP, 32, 407]}
           className="scroll-bar"
           onPointerDown={dragBar}
           onPointerMove={dragBar}
-          onPointerUp={() => setBar(null)}
+          onPointerUp={dropBar}
           onPointerCancel={() => setBar(null)}
         >
           <Box at={[10, 0, 12, 407]} className="scroll-track" />
@@ -170,7 +190,7 @@ function LabWindow({ app, closing, onClose, onFinish }) {
         );
       })}
       {LAB_CARDS.map((item, dot) => (
-        <Box key={item.title} at={[238 - dot * 19, 795, 14, 14]} style={{ borderRadius: "50%", background: dot === index ? "#f8a9a9" : "#b3b3b3" }} />
+        <Box key={item.title} at={[238 - dot * 19, 795, 14, 14]} keep style={{ borderRadius: "50%", background: dot === index ? "#f8a9a9" : "#b3b3b3" }} />
       ))}
       {seen === total && <NavyButton at={[35, 877, 165, 57]} onClick={onFinish}>המשך</NavyButton>}
     </Window>
@@ -212,32 +232,34 @@ function HowToRefer() {
       <Wood />
       <Text as="h1" at={[1, 123, 439, 42]} size={31} color="#363636">איך מפנים בפועל?</Text>
       <Text at={[28, 164, 387, 38]} size={20} color="#009cea">לחצו על האפליקציות בשביל ללמוד</Text>
-      <Art name="monitor" />
-      <Art name="keyboard" />
-      {APPS.map((item) => {
-        const isSeen = seen.includes(item.id);
-        const isNext = item === nextApp;
-        const active = isSeen || isNext;
-        const [x, y] = item.icon.at;
-        const icon = boxes[item.icon.name];
-        return (
-          <div key={item.id}>
-            <Tap at={item.icon.at} label={item.label} disabled={!active} onClick={() => setOpenApp(item.id)}>
-              <Box at={[2, 2, 79, 73]} rotate={4} style={{ borderRadius: 8, background: active ? item.color : "#b7b7b7", border: `1px solid ${active ? item.border : "#9d9d9d"}` }} />
-              <Art name={item.icon.name} at={[icon[0] - x, icon[1] - y, icon[2], icon[3]]} />
-            </Tap>
-            <Text at={item.icon.label} size={15} rotate={3} color="#363636">{item.label}</Text>
-            {isSeen && <Check at={item.icon.check} />}
-            {isNext && <Art name="hand-pointer" at={[x + 56, y + 26, 45, 53]} className="nudge" style={{ pointerEvents: "none" }} />}
-          </div>
-        );
-      })}
+      <Group grow center={560}>
+        <Art name="monitor" />
+        <Art name="keyboard" />
+        {APPS.map((item) => {
+          const isSeen = seen.includes(item.id);
+          const isNext = item === nextApp;
+          const active = isSeen || isNext;
+          const [x, y] = item.icon.at;
+          const icon = boxes[item.icon.name];
+          return (
+            <div key={item.id}>
+              <Tap at={item.icon.at} label={item.label} disabled={!active} onClick={() => setOpenApp(item.id)}>
+                <Box at={[2, 2, 79, 73]} rotate={4} style={{ borderRadius: 8, background: active ? item.color : "#b7b7b7", border: `1px solid ${active ? item.border : "#9d9d9d"}` }} />
+                <Art name={item.icon.name} at={[icon[0] - x, icon[1] - y, icon[2], icon[3]]} />
+              </Tap>
+              <Text at={item.icon.label} size={15} rotate={3} color="#363636">{item.label}</Text>
+              {isSeen && <Check at={item.icon.check} />}
+              {isNext && <Art name="hand-pointer" at={[x + 56, y + 26, 45, 53]} className="nudge" style={{ pointerEvents: "none" }} />}
+            </div>
+          );
+        })}
+      </Group>
       {!nextApp && <NavyButton onClick={finish}>המשך</NavyButton>}
       {app && <AppWindow key={app.id} app={app} closing={closing} onClose={closeApp} onFinish={finishApp} />}
       <TopBar onHome={() => navigate("/menu")} />
       {showIntro && (
         <Modal at={[22, 149, 397, 670]} label="איך מפנים?" onClose={() => setShowIntro(false)}>
-          <Art name="doctor-think" />
+          <Person name="doctor-think" />
           <Text at={[54, 446, 326, 130]} size={25} color="#000">
             משרתים בחובה <span style={{ color: "#56baf1" }}>וגם בקבע</span> העונים על הקריטריונים להפנייה נדרשים בהפניה מהרופא המטפל!
           </Text>
