@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Art, Box, NavyButton, Tap, Text } from "../components/basics";
+import Office from "../components/Office";
+import Person from "../components/Person";
 import TopBar from "../components/TopBar";
 import { TOPICS } from "../data/whenToRefer";
 import { useDrag } from "../motion";
@@ -12,8 +14,8 @@ const CARD_STEP = 371; // the distance between two cards
 function Patient() {
   return (
     <>
-      <Art name="office" at={[-12, 50, 449, 786]} style={{ opacity: 0.47 }} />
-      <Art name="patient" at={[76, 243, 300, 332]} />
+      <Office />
+      <Person name="patient" at={[76, 243, 300, 332]} />
       <Box at={[30, 103, 379, 140]} className="soft-bubble" style={{ "--tail": "322px" }} />
       <Text at={[53, 105, 336, 134]} size={20} color="#2a5277">
         ״ בחודשיים האחרונים ירדתי במשקל הרבה בלי שהתכוונתי. אני גם פחות רעב בזמן האחרון, אבל חשבתי שזה בגלל העומס ביחידה ״
@@ -26,13 +28,13 @@ function Patient() {
 // 1 is the next one (waiting on the left), -1 is the previous one.
 function cardStyle(away) {
   const side = Math.min(1, Math.abs(away));
-  return { transform: `translateX(${-away * CARD_STEP}px) scale(${1 - 0.09 * side})` };
+  return { transform: `translateX(calc(var(--k) * ${-away * CARD_STEP}px)) scale(${1 - 0.09 * side})` };
 }
 
 function numberStyle(away) {
   const side = Math.min(1, Math.abs(away));
   return {
-    transform: `translate(${-away * 162}px, ${side * 63}px) scale(${1 - 0.23 * side})`,
+    transform: `translate(calc(var(--k) * ${-away * 162}px), ${side * 63}px) scale(${1 - 0.23 * side})`,
     opacity: Math.max(0, Math.min(1, 2 - Math.abs(away))),
     background: Math.abs(away) < 0.5 ? "#0ac0ff" : away > 0 ? "#9cbbc5" : "#69bfdd",
   };
@@ -53,7 +55,7 @@ function Carousel({ index, go }) {
           <div key={topic.title} className="abs swipe__card" style={cardStyle(i - position)} aria-hidden={i !== index}>
             <Box at={[33, 172, 375, 641]} className="panel" style={{ background: "rgb(255 255 255 / 92%)" }} />
             <Text as="h1" at={[32, 183, 382, 67]} size={37} color="#2a5277">{topic.title}</Text>
-            <Art name="underline" />
+            <Art name="underline" stretch />
             <Art name={`topic-${i + 1}`} />
             <Box at={[84, 568, 275, 2]} style={{ background: "#d4dce4" }} />
             <Text at={[81, 580, 291, 170]} size={25} color="#213d47">{topic.text}</Text>
@@ -66,6 +68,7 @@ function Carousel({ index, go }) {
           <Tap
             key={topic.title}
             at={[172, 778, 110, 110]}
+            keep
             label={away === 1 ? "לתחום הבא" : away === -1 ? "לתחום הקודם" : undefined}
             className={`big-number ${away === 0 ? "big-number--current" : ""}`}
             disabled={Math.abs(away) !== 1}

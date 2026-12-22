@@ -24,7 +24,7 @@ export const QUESTIONS = [
     "עליו לפנות לקצין הרפואה הפיקודי",
     "עליו להגיע למרפאת התזונה ללא תיאום מראש" ] },
   // The last option includes all the others, so choosing it alone is the answer.
-  { type: "multi", title: "באילו מהמצבים הבאים קיימים תחומי טיפול רלוונטים לשירותי התזונה בצה״ל?", answers: [7], alsoCorrect: [0, 1, 2, 3, 4, 5, 6], options: [
+  { type: "multi", lastStays: true, title: "באילו מהמצבים הבאים קיימים תחומי טיפול רלוונטים לשירותי התזונה בצה״ל?", answers: [7], alsoCorrect: [0, 1, 2, 3, 4, 5, 6], options: [
     "עודף משקל והשמנה", "אנמיה וחסרים תזונתיים", "טבעונות וצמחונות", "הפרעות אכילה",
     "סוכרת והפרעות מטובליות", "תזונת לוחמים ולוחמות", "עצירות ומחלות מעי", "כל התשובות נכונות" ] },
   { type: "single", patient: "patient-2", title: NEXT_STEP, answer: 1,
