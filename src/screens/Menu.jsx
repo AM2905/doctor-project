@@ -21,7 +21,7 @@ function Menu() {
   const nextStation = STATIONS.find((station) => !done.includes(station.id));
 
   return (
-    <main>
+    <main className="page-in">
       <Art name="office" at={[-5, 0, 449, 786]} style={{ opacity: 0.47 }} />
       <Art name="wood" at={[0, 568, 449, 306]} />
       <Art name="wood" at={[-3, 758, 445, 303]} />
@@ -50,7 +50,7 @@ function Menu() {
         <NavyButton at={[17, 910, 165, 57]} onClick={() => navigate("/practice")}>תרגול!</NavyButton>
       )}
       {!welcomed && (
-        <Modal at={[20, 173, 397, 641]} shade="rgb(42 82 119 / 34%)" label="ברוכים הבאים">
+        <Modal at={[20, 173, 397, 641]} shade="rgb(42 82 119 / 34%)" label="ברוכים הבאים" onClose={welcome}>
           <Text as="h1" at={[64, 210, 311, 138]} size={24} color="#263e53">ברוכים הבאים למשרד שלכם!</Text>
           <Text at={[71, 290, 305, 190]} size={23} color="#213d47">
             במרפאה מחכות לכם מספר תחנות למידה, שבכל אחת מהן נעסוק בהיבט אחר של הטיפול התזונתי.

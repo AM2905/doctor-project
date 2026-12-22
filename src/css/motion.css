@@ -1,0 +1,537 @@
+/* ---------- General ---------- */
+.page-in {
+    animation: fade 0.4s ease-out;
+}
+
+.fade-out {
+    animation: fade 0.28s ease-in reverse both;
+}
+
+.pop-in {
+    animation: pop-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.drop-in {
+    animation: drop-in 0.45s ease-out;
+}
+
+.rise {
+    animation: rise 0.35s ease-out backwards;
+}
+
+.rise:nth-child(3n + 2) {
+    animation-delay: 0.07s;
+}
+
+.rise:nth-child(3n) {
+    animation-delay: 0.14s;
+}
+
+.tap:not(:disabled):active {
+    filter: brightness(0.94);
+}
+
+.untouchable {
+    inset: 0;
+    pointer-events: none;
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.88);
+    }
+}
+
+@keyframes drop-in {
+    from {
+        opacity: 0;
+        transform: translateY(-60px);
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+
+/* ---------- Loading ---------- */
+.spin {
+    animation: spin 1.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- Two halves that open: the clinic doors and the coats ---------- */
+.doors {
+    perspective: 900px;
+    pointer-events: none;
+}
+
+.door {
+    top: 0;
+    animation: door-left 1s ease-in-out both;
+}
+
+.door--left {
+    transform-origin: left;
+}
+
+.door--right {
+    transform-origin: right;
+    animation-name: door-right;
+}
+
+.doors--coat {
+    perspective: 2600px;
+}
+
+.doors--coat .door {
+    animation-duration: 0.75s;
+}
+
+@keyframes door-left {
+    75% {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        transform: rotateY(-108deg);
+    }
+}
+
+@keyframes door-right {
+    75% {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        transform: rotateY(108deg);
+    }
+}
+
+/* ---------- Walking into the clinic: doors, zoom, slow fade ---------- */
+.entrance {
+    inset: 0;
+    transform-origin: 223px 620px;
+}
+
+.entrance--zoom {
+    animation: zoom 2.4s 1s cubic-bezier(0.55, 0, 0.7, 0.6) both;
+}
+
+.entrance__inside {
+    clip-path: inset(30px 54px 34px 60px);
+}
+
+.entrance__open {
+    animation: fade 0.35s 0.7s ease-out backwards;
+}
+
+.entrance__next {
+    inset: 0;
+    background: #fff;
+    animation: fade 1.5s 1.9s ease-in-out both;
+}
+
+@keyframes zoom {
+    to {
+        transform: scale(4.2);
+    }
+}
+
+/* ---------- The soldier moves a little while talking ---------- */
+.soldier {
+    transform-origin: 50% 98%;
+    animation: sway 4.5s ease-in-out infinite;
+}
+
+.soldier__body {
+    clip-path: inset(14.5% 0 0 0);
+    transform-origin: 50% 100%;
+    animation: breathe 3s ease-in-out infinite;
+}
+
+.soldier__head {
+    clip-path: inset(0 0 83.5% 0);
+    transform-origin: 42% 15.5%;
+    animation: nod 3.6s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%,
+    100% {
+        transform: rotate(-0.5deg);
+    }
+    50% {
+        transform: rotate(0.7deg);
+    }
+}
+
+@keyframes breathe {
+    50% {
+        transform: scale(1.006, 1.004);
+    }
+}
+
+@keyframes nod {
+    0%,
+    100% {
+        transform: rotate(-1.2deg);
+    }
+    30% {
+        transform: rotate(1.8deg) translateY(-1px);
+    }
+    55% {
+        transform: rotate(0.3deg) translateY(1px);
+    }
+    75% {
+        transform: rotate(2.2deg) translateY(-1px);
+    }
+}
+
+/* ---------- Bandages ---------- */
+.plaster-cover {
+    overflow: hidden;
+    border-radius: 38px;
+    pointer-events: none;
+    animation: uncover 0.8s ease-in-out both;
+}
+
+.plaster-peel {
+    transform-origin: left;
+    animation: peel 0.8s ease-in-out both;
+}
+
+@keyframes uncover {
+    from {
+        clip-path: inset(0);
+    }
+    99% {
+        opacity: 1;
+    }
+    to {
+        clip-path: inset(0 0 0 200px);
+        opacity: 0;
+    }
+}
+
+@keyframes peel {
+    from {
+        opacity: 0;
+        transform: translateX(-190px) scaleX(0.35);
+    }
+    20% {
+        opacity: 1;
+    }
+}
+
+/* ---------- Cards that turn over ---------- */
+.flip {
+    perspective: 900px;
+}
+
+.flip__face {
+    inset: 0;
+    border-radius: 13px;
+    background: #d2f4f7;
+    backface-visibility: hidden;
+    transition: transform 0.6s ease-in-out;
+}
+
+.flip__face--back,
+.flip--open .flip__face {
+    transform: rotateY(180deg);
+}
+
+.flip--open .flip__face--back {
+    transform: rotateY(360deg);
+}
+
+/* ---------- Treatment areas ---------- */
+.swipe {
+    inset: 0;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.swipe__card {
+    inset: 0;
+    transform-origin: 220px 492px;
+    transition: transform 0.5s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.swipe .big-number {
+    transition: transform 0.5s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.4s, background 0.4s;
+}
+
+.swipe--dragging {
+    cursor: grabbing;
+}
+
+.swipe--dragging .swipe__card {
+    transition: none;
+}
+
+.swipe--dragging .big-number {
+    transition: background 0.3s;
+}
+
+/* ---------- Notebook ---------- */
+.notebook {
+    inset: 0;
+    perspective: 1500px;
+    perspective-origin: 50% 40%;
+    transition: transform 0.6s ease-in-out;
+}
+
+.sheet {
+    overflow: hidden;
+    transform-origin: top;
+    backface-visibility: hidden;
+    box-shadow: 0 3px 8px rgb(0 0 0 / 25%);
+    animation: turn-page 0.75s ease-in both;
+}
+
+.sheet--back {
+    animation: turn-page 0.75s ease-in reverse both;
+}
+
+@keyframes turn-page {
+    to {
+        transform: rotateX(105deg);
+    }
+}
+
+/* ---------- The monitor: windows, the wheel and the cards ---------- */
+.launch {
+    inset: 0;
+    animation: launch 0.38s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.launch--closing {
+    animation: launch 0.28s ease-in reverse both;
+}
+
+@keyframes launch {
+    from {
+        opacity: 0;
+        transform: scale(0.12);
+    }
+    40% {
+        opacity: 1;
+    }
+}
+
+.wheel-area {
+    inset: 0;
+    pointer-events: none;
+    touch-action: none;
+    user-select: none;
+}
+
+.wheel-area > .tap,
+.wheel-area > .scroll-bar {
+    pointer-events: auto;
+}
+
+.wheel-window {
+    overflow: hidden;
+    border-radius: 0 0 16px 16px;
+    pointer-events: none;
+}
+
+.wheel {
+    border-radius: 50%;
+    background-image: repeating-conic-gradient(rgb(255 255 255 / 22%) 0 12deg, transparent 12deg 24deg);
+    transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.wheel__picture {
+    transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.4s;
+}
+
+.wheel-area--dragging .wheel,
+.wheel-area--dragging .wheel__picture,
+.wheel-area--dragging .scroll-thumb {
+    transition: none;
+}
+
+.scroll-bar {
+    cursor: grab;
+    touch-action: none;
+}
+
+.flip-card {
+    transition: transform 0.6s ease-in-out;
+}
+
+.flip-card--0 {
+    z-index: 3;
+}
+
+.flip-card--1 {
+    z-index: 2;
+    transform: translateX(-49px) rotate(-3deg);
+}
+
+.flip-card--2 {
+    z-index: 1;
+    transform: translateX(43px) rotate(3deg);
+}
+
+.flip-card__text {
+    transition: opacity 0.3s;
+}
+
+.flip-card--1 .flip-card__text,
+.flip-card--2 .flip-card__text {
+    opacity: 0;
+}
+
+.flip-card--leaving {
+    animation: shuffle 0.6s ease-in-out;
+}
+
+@keyframes shuffle {
+    from {
+        z-index: 4;
+        transform: none;
+    }
+    45% {
+        z-index: 4;
+        transform: translateX(190px) translateY(-24px) rotate(14deg);
+    }
+    46% {
+        z-index: 1;
+    }
+    to {
+        z-index: 1;
+        transform: translateX(43px) rotate(3deg);
+    }
+}
+
+/* ---------- Sticky notes ---------- */
+.note-fly {
+    pointer-events: none;
+    animation: fly-away 0.65s ease-in both;
+}
+
+.note-return {
+    animation: fly-away 0.5s ease-in reverse;
+}
+
+@keyframes fly-away {
+    30% {
+        transform: translate(20px, -14px) rotate(4deg);
+    }
+    to {
+        transform: translate(-520px, -120px) rotate(-32deg);
+    }
+}
+
+/* ---------- Phone ---------- */
+.ring {
+    animation: glow 1.4s ease-in-out infinite, ring 1.4s linear infinite;
+}
+
+/* The video starts exactly over the ringing phone and slides to where the
+   phone sits in the next part. Its edges fade into the desk. */
+.phone-video {
+    top: 213px;
+    left: -15px;
+    width: 480px;
+    height: 480px;
+    transform-origin: 0 0;
+    mask-image: linear-gradient(transparent, #000 5% 95%, transparent);
+    animation: phone-slide 1.6s 1s ease-in-out both;
+}
+
+@keyframes ring {
+    0%,
+    40%,
+    100% {
+        transform: none;
+    }
+    5%,
+    15%,
+    25%,
+    35% {
+        transform: rotate(-1.8deg);
+    }
+    10%,
+    20%,
+    30% {
+        transform: rotate(1.8deg);
+    }
+}
+
+@keyframes phone-slide {
+    from {
+        transform: translate(-16px, -145px) scale(1.096);
+    }
+}
+
+/* ---------- Practice ---------- */
+.question-in {
+    animation: question-in 0.4s ease-out;
+}
+
+.option--right {
+    animation: bounce 0.4s ease-out;
+}
+
+.option--wrong,
+.chip--wrong {
+    animation: shake 0.4s ease-in-out;
+}
+
+.option--on .option__mark::after,
+.option--right .option__mark::after,
+.option--wrong .option__mark::after {
+    animation: pop 0.25s ease-out;
+}
+
+.feedback,
+.feedback-pill {
+    animation: rise 0.3s ease-out;
+}
+
+@keyframes question-in {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+}
+
+@keyframes bounce {
+    40% {
+        scale: 1.035;
+    }
+}
+
+@keyframes shake {
+    20%,
+    60% {
+        translate: -7px;
+    }
+    40%,
+    80% {
+        translate: 7px;
+    }
+}
+
+/* ---------- For people who asked their device for less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

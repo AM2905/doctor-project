@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { Art, Box, Check, NavyButton, Tap, Text, Wood } from "../components/basics";
 import TopBar from "../components/TopBar";
 import { AREAS, CLINICS, COMMANDS, CONTACTS, FIELDS, FIELD_COLORS } from "../data/contacts";
+import { motionTime } from "../motion";
+import { getPhoneVideo } from "../preload";
 import { useProgress } from "../progress";
 
 function PhoneIcon({ color }) {
@@ -13,12 +15,37 @@ function PhoneIcon({ color }) {
   );
 }
 
+const VIDEO_END = 4; // the last second of the video does not move
+
 function Ringing({ onAnswer }) {
+  const [answering, setAnswering] = useState(false);
+
+  // Without motion, or if the video cannot play, go straight to the next part.
+  function answer() {
+    if (motionTime(1)) setAnswering(true);
+    else onAnswer();
+  }
+
+  if (answering) {
+    return (
+      <video
+        className="abs phone-video"
+        src={getPhoneVideo()}
+        autoPlay
+        muted
+        playsInline
+        onTimeUpdate={(event) => event.currentTarget.currentTime >= VIDEO_END && onAnswer()}
+        onEnded={onAnswer}
+        onError={onAnswer}
+      />
+    );
+  }
+
   return (
     <>
       <Box at={[63, 116, 319, 36]} className="white-card" />
       <Text at={[63, 116, 318, 36]} size={22} color="#263e53">- תענו לטלפון -</Text>
-      <Tap at={[84, 320, 272, 286]} label="מענה לטלפון" className="glow" onClick={onAnswer}>
+      <Tap at={[84, 320, 272, 286]} label="מענה לטלפון" className="glow ring" onClick={answer}>
         <Art name="phone-top" at={[0, 0, 272, 286]} />
       </Tap>
     </>
@@ -29,7 +56,7 @@ function Answered({ onNext }) {
   return (
     <>
       <Art name="phone-base" />
-      <Art name="handset" />
+      <Art name="handset" className="fade-in" />
       <NavyButton onClick={onNext}>המשך</NavyButton>
     </>
   );
@@ -116,7 +143,7 @@ function ClinicFinder({ onNext }) {
         <p>{results.length} תוצאות נמצאו : {area} , {field}</p>
         {!results.length && <div className="results__empty">לא נמצאו מרפאות. נסו אזור או תחום אחר.</div>}
         {results.map((clinic) => (
-          <article key={clinic.name}>
+          <article key={`${area}-${field}-${clinic.name}`} className="rise">
             <div>
               <h2>{clinic.name}</h2>
               {clinic.fields.map((name) => (
@@ -139,7 +166,7 @@ function CommandList({ onNext }) {
       <Box at={[80, 103, 278, 34]} className="pill-title">תזונאים בפיקודים ובזרועות</Box>
       <ul className="abs commands">
         {COMMANDS.map((name) => (
-          <li key={name}>
+          <li key={name} className="rise">
             <span><Art name="icon-cross" at={[0, 0, 52, 50]} /></span>
             {name}
           </li>
@@ -163,13 +190,17 @@ function Contacts() {
   }
 
   return (
-    <main>
+    <main className="page-in">
       <Wood />
-      {page === 0 && <Ringing onAnswer={next} />}
-      {page === 1 && <Answered onNext={next} />}
-      {page === 2 && <ContactList seen={seen} setSeen={setSeen} onNext={next} />}
-      {page === 3 && <ClinicFinder onNext={next} />}
-      {page === 4 && <CommandList onNext={finish} />}
+      {page === 0 && <Ringing onAnswer={() => setPage(1)} />}
+      {page > 0 && (
+        <div key={page} className={page > 1 ? "page-in" : ""}>
+          {page === 1 && <Answered onNext={next} />}
+          {page === 2 && <ContactList seen={seen} setSeen={setSeen} onNext={next} />}
+          {page === 3 && <ClinicFinder onNext={next} />}
+          {page === 4 && <CommandList onNext={finish} />}
+        </div>
+      )}
       <TopBar onHome={() => navigate("/menu")} onBack={page > 2 ? () => setPage(page - 1) : undefined} />
     </main>
   );

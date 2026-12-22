@@ -12,7 +12,7 @@ function EndScreen() {
   }
 
   return (
-    <main>
+    <main className="page-in">
       <Art name="open-scene" at={[-23, 168, 467, 827]} fit="cover" />
       <Art name="open-wave" at={[-16, -49, 457, 392]} />
       <Text as="h1" at={[23, 106, 398, 143]} size={53} color="#e9f2fd">סיימתם בהצלחה את הלומדה!</Text>

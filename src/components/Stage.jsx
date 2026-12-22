@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
+import { STAGE_HEIGHT, STAGE_WIDTH } from "../stageSize";
 
-// Every screen in Figma is 439 x 986. The stage keeps those measurements and
+// The stage keeps the measurements of the Figma screens and
 // scales the whole screen to fit the device, so positions match the design.
-export const STAGE_WIDTH = 439;
-export const STAGE_HEIGHT = 986;
 
 function getScale() {
   return Math.min(

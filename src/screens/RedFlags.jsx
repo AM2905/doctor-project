@@ -4,43 +4,75 @@ import { ArrowButton, Art, Box, Check, CloseButton, Modal, NavyButton, Tap, Text
 import TopBar from "../components/TopBar";
 import boxes from "../data/artBoxes.json";
 import { FLAGS, NOTES } from "../data/redFlags";
+import { onBackground } from "../onBackground";
+import { useAfter } from "../motion";
 import { useProgress } from "../progress";
 
 function Frame() {
   return <Box at={[0, 70, 439, 916]} style={{ border: "20px solid rgb(178 118 52 / 19%)" }} />;
 }
 
-// The stack of sticky notes. Page 0 is the cover, then one page for each note.
+// One sticky note with its text. Number 0 is the cover.
+function StickyNote({ number }) {
+  if (number === 0) {
+    return (
+      <>
+        <Art name="note-title" move={[-40, -305]} />
+        <Text as="span" at={[25, 144, 318, 82]} size={48} color="#fff" rotate={5}>דגשים קליניים</Text>
+      </>
+    );
+  }
+  const note = NOTES[number - 1];
+  return (
+    <>
+      <Art name={`note-${number}`} move={[-40, -305]} />
+      <Text as="span" at={[24, 66, 312, 70]} size={25} color={note.color} rotate={note.rotate}>{note.title}</Text>
+      <Text as="span" at={[26, 142, 308, 140]} size={21} color={note.color} rotate={note.rotate}>{note.text}</Text>
+    </>
+  );
+}
+
+const FLY_TIME = 650;
+
+// The stack of sticky notes. A click throws the top note off to the side.
 function NoteStack({ onFinish }) {
+  const after = useAfter();
   const [page, setPage] = useState(0);
-  const note = NOTES[page - 1];
+  const [flying, setFlying] = useState(null);
+  const [returned, setReturned] = useState(false);
   const isLast = page === NOTES.length;
+
+  function next() {
+    setFlying(page);
+    setReturned(false);
+    setPage(page + 1);
+    after(() => setFlying((current) => (current === page ? null : current)), FLY_TIME);
+  }
+
+  function back() {
+    setFlying(null);
+    setReturned(true);
+    setPage(page - 1);
+  }
+
   return (
     <>
       <Text as="h1" at={[-1, 200, 439, 38]} size={28} color="#562e21">דגשים קליניים</Text>
       <Box at={[89, 240, 262, 20]} className="white-card" style={{ borderRadius: 4 }} />
       <Text at={[26, 231, 387, 38]} size={20} color="#562e21">לחצו על הפתקים בשביל ללמוד</Text>
-      {NOTES.map((item, index) => index + 1 > page && <Art key={item.title} name={`note-${index + 1}`} style={{ zIndex: 0 }} />).reverse()}
-      <Tap at={[40, 305, 360, 375]} label={isLast ? undefined : "לפתק הבא"} disabled={isLast} onClick={() => setPage(page + 1)}>
-        <div key={page} className="fade-in">
-          {note ? (
-            <>
-              <Art name={`note-${page}`} move={[-40, -305]} />
-              <Text as="span" at={[24, 66, 312, 70]} size={25} color={note.color} rotate={note.rotate}>{note.title}</Text>
-              <Text as="span" at={[26, 142, 308, 140]} size={21} color={note.color} rotate={note.rotate}>{note.text}</Text>
-            </>
-          ) : (
-            <>
-              <Art name="note-title" move={[-40, -305]} />
-              <Text as="span" at={[25, 144, 318, 82]} size={48} color="#fff" rotate={5}>דגשים קליניים</Text>
-            </>
-          )}
-        </div>
+      {NOTES.map((item, index) => index + 1 > page && <Art key={item.title} name={`note-${index + 1}`} />).reverse()}
+      <Tap key={page} at={[40, 305, 360, 375]} label={isLast ? undefined : "לפתק הבא"} disabled={isLast} className={returned ? "note-return" : ""} onClick={next}>
+        <StickyNote number={page} />
       </Tap>
+      {flying !== null && (
+        <Box key={`flying-${flying}`} at={[40, 305, 360, 375]} className="note-fly" aria-hidden="true">
+          <StickyNote number={flying} />
+        </Box>
+      )}
       {NOTES.map((item, index) => (
-        <Box key={item.title} at={[266 - index * 15.500, 706, 11, 11]} style={{ borderRadius: "50%", background: index + 1 === page ? "#d29a5b" : "#fffdfd" }} />
+        <Box key={item.title} at={[266 - index * 15.5, 706, 11, 11]} style={{ borderRadius: "50%", background: index + 1 === page ? "#d29a5b" : "#fffdfd" }} />
       ))}
-      {page > 0 && <ArrowButton at={[347, 895, 64, 64]} onClick={() => setPage(page - 1)} />}
+      {page > 0 && <ArrowButton at={[347, 895, 64, 64]} onClick={back} />}
       {isLast && <NavyButton onClick={onFinish}>המשך</NavyButton>}
     </>
   );
@@ -50,8 +82,8 @@ function FlagDialog({ index, onClose, onMove }) {
   const { title, theme, signs, actions } = FLAGS[index];
   const list = (items) => items.map((item) => <li key={item}>{item}</li>);
   return (
-    <div className="abs modal flag-modal" role="dialog" aria-modal="true" aria-label={title}>
-      <div key={index} className="flag-card fade-in" style={{ background: theme.card, color: theme.ink }}>
+    <div className="abs modal flag-modal" role="dialog" aria-modal="true" aria-label={title} onClick={onBackground(onClose)}>
+      <div key={index} className="flag-card pop-in" style={{ background: theme.card, color: theme.ink }}>
         <Art name="tape" at={[119, -34, 148, 50]} />
         <CloseButton at={[17, 13, 36, 35]} onClick={onClose} />
         <span className="flag-badge" style={{ background: theme.badge }}>מצב {index + 1} מתוך {FLAGS.length}</span>
@@ -131,12 +163,12 @@ function RedFlags() {
   }
 
   return (
-    <main>
+    <main className="page-in">
       <Wood />
       <Frame />
       {part === "notes" ? <NoteStack onFinish={() => setPart("board")} /> : <FlagBoard onFinish={finish} />}
       {showIntro && (
-        <Modal at={[22, 149, 397, 670]} label="לפני שמתחילים">
+        <Modal at={[22, 149, 397, 670]} label="לפני שמתחילים" onClose={() => setShowIntro(false)}>
           <Art name="doctor-idea" move={[0, -23]} />
           <Text at={[66, 430, 311, 92]} size={24} color="#263e53">הפניה לתזונאית אינה מחליפה בירור רפואי, כאשר קיימים סימני אזהרה.</Text>
           <Box at={[46, 532, 354, 185]} className="note-box" />

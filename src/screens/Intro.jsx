@@ -7,6 +7,7 @@ import {
   APPLE_SLICES, COATS, DUTIES, GOALS, KNOWLEDGE, PLASTERS, POPULATIONS,
 } from "../data/intro";
 import boxes from "../data/artBoxes.json";
+import DoorPair from "../components/DoorPair";
 
 const INK = "#263e53";
 const HINT = "#00c0ca";
@@ -45,7 +46,11 @@ function DoctorTalk({ children, next }) {
   return (
     <>
       <Box at={[199, 800, 228, 54]} style={{ borderRadius: "50%", background: "rgb(199 169 150 / 54%)" }} />
-      <Art name="doctor" at={[194, 298, 260, 556]} />
+      {/* The picture is used twice, so that the head can move on its own. */}
+      <Box at={[194, 298, 260, 556]} className="soldier">
+        <Art name="doctor" at={[0, 0, 260, 556]} className="soldier__body" />
+        <Art name="doctor" at={[0, 0, 260, 556]} className="soldier__head" />
+      </Box>
       <Box at={[25, 91, 390, 177]} className="bubble" />
       <Text at={[60, 91, 333, 177]} size={19} color={INK}>{children}</Text>
       <ArrowButton at={[38, 202, 53, 53]} to="left" onClick={next} />
@@ -111,10 +116,13 @@ function Plasters({ next, back }) {
         opened.includes(index) ? (
           <div key={item.text}>
             <Box at={[63, item.y, 268, 75]} style={{ background: item.color, borderRadius: 38 }} />
-            <Art name="plaster-peel" at={[256, item.y - 13, 144, 98]} />
             <Box at={[79, item.y + 11, 56, 54]} style={{ background: "#fff", border: `2px solid ${item.ring}`, borderRadius: "50%" }} />
             <Art name={item.icon} at={[89, item.y + 18, 36, 40]} fit="contain" />
             <Text at={[142, item.y, 104, 75]} size={18} color={INK} align="start">{item.text}</Text>
+            <Box at={[69, item.y, 327, 75]} className="plaster-cover">
+              <Art name="plaster" at={[0, 0, 327, 75]} />
+            </Box>
+            <Art name="plaster-peel" at={[256, item.y - 13, 144, 98]} className="plaster-peel" />
             <Check at={[369, item.y - 5, 33, 34]} />
           </div>
         ) : (
@@ -159,7 +167,7 @@ function Populations({ next, back }) {
       <ArrowButton onClick={back} />
       {seen && <NavyButton onClick={next}>המשך</NavyButton>}
       {showing && (
-        <Modal at={[21, 149, 397, 641]} shade="rgb(42 82 119 / 34%)" label="לזכור">
+        <Modal at={[21, 149, 397, 641]} shade="rgb(42 82 119 / 34%)" label="לזכור" onClose={() => setShowing(false)}>
           <Bulb at={[191, 166, 58, 57]} />
           <Art name="well" />
           <Text at={[65, 439, 311, 138]} size={24} color={INK}>&quot;לרפא מחלה זה כמו לחכות לצמא לפני שחופרים באר&quot;</Text>
@@ -284,6 +292,7 @@ function Coats({ next, back }) {
               <>
                 <Text as="h2" at={[92, coat.y + 14, 263, 60]} size={24} color="#0e8a90">{coat.title}</Text>
                 <Text at={[94, coat.y + 78, 258, 200]} size={22} color="#0e8a90">{coat.text}</Text>
+                <DoorPair name="coat-closed" picture={[46, coat.y - 1, 356, 304]} at={[46, coat.y - 1, 356, 304]} className="doors--coat" />
                 <Check at={[354, coat.y + 2, 48, 48]} />
               </>
             )}
@@ -308,18 +317,20 @@ function Duties({ next, back }) {
       <Label art="label-extra" at={[228, 250, 150, 40]}>לוחמים ולוחמות</Label>
       <Text at={[0, 354, 439, 55]} size={23} color={INK}>לרופא היחידה יש 3 תחומי אחראיות :</Text>
       <Hint y={418}>הפכו את הכרטיסיות כדי לגלות</Hint>
-      {DUTIES.map((duty, index) => (
-        <Tap key={duty.title} at={[33, duty.y, 379, 120]} label={opened.includes(index) ? undefined : `כרטיסייה ${index + 1}`} disabled={opened.includes(index)} onClick={() => open(index)} style={{ background: "#d2f4f7", borderRadius: 13 }}>
-          {opened.includes(index) ? (
-            <>
+      {DUTIES.map((duty, index) => {
+        const isOpen = opened.includes(index);
+        return (
+          <Tap key={duty.title} at={[33, duty.y, 379, 120]} label={isOpen ? undefined : `כרטיסייה ${index + 1}`} disabled={isOpen} className={`flip ${isOpen ? "flip--open" : ""}`} onClick={() => open(index)}>
+            <span className="abs flip__face">
+              <Art name="icon-tap" at={[166, 25, 48, 70]} />
+            </span>
+            <span className="abs flip__face flip__face--back" aria-hidden={!isOpen}>
               <Text as="span" at={[37, 8, 305, 42]} size={23} color="#213d47">{duty.title}</Text>
               <Text as="span" at={[37, 54, 305, 46]} size={19} color="#213d47">{duty.text}</Text>
-            </>
-          ) : (
-            <Art name="icon-tap" at={[166, 25, 48, 70]} />
-          )}
-        </Tap>
-      ))}
+            </span>
+          </Tap>
+        );
+      })}
       <ArrowButton onClick={back} />
       {opened.length === DUTIES.length && <NavyButton onClick={next}>המשך</NavyButton>}
     </>
@@ -338,7 +349,7 @@ function Apple({ next, back }) {
       {APPLE_SLICES.slice(0, count).map((text, index) => {
         const y = 379 + index * 97;
         return (
-          <div key={text}>
+          <div key={text} className="drop-in">
             <Art name="apple-slice" at={[75, y - 1, 286, 116]} />
             <Box at={[130, y + 30, 175, 60]} style={{ background: "#fff3e1", borderRadius: 26 }} />
             <Text at={[134, y + 30, 170, 60]} size={17} color={INK}>{text}</Text>
@@ -379,7 +390,9 @@ function Intro() {
   return (
     <main>
       <Corridor />
-      <Step key={index} next={next} back={back} />
+      <div key={index} className="page-in">
+        <Step next={next} back={back} />
+      </div>
     </main>
   );
 }
