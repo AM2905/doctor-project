@@ -1,22 +1,16 @@
-:root {
-    --color-navy: #2a5277;
-    --color-white: #fbfcff;
-    --font-main: "Yarden AlefAlefAlef", "Yarden_AlefAlefAlef", Arial, sans-serif;
+@font-face {
+    font-family: "Yarden AlefAlefAlef";
+    src: local("Yarden AlefAlefAlef"), url("/fonts/yarden-regular.woff2") format("woff2");
+    font-display: swap;
 }
 
-html,
-body {
-    margin: 0 auto;
-    padding: 0;
-    height: 100%;
-    width: 100%;
-    direction: rtl;
-    display: flex;
-    justify-content: center;
-    text-align: center;
-    overflow: hidden;
-    /* חשוב מאוד! */
-    Font-size: calc(10px + 0.5vw);
+:root {
+    --color-navy: #2a5277;
+    --color-ink: #263e53;
+    --color-white: #fbfcff;
+    --color-hint: #00c0ca;
+    --color-teal: #58b8b3;
+    --font-main: "Yarden AlefAlefAlef", Rubik, Arial, sans-serif;
 }
 
 * {
@@ -25,9 +19,19 @@ body {
     box-sizing: border-box;
 }
 
+html,
+body {
+    height: 100%;
+    width: 100%;
+    direction: rtl;
+    overflow: hidden;
+    background-color: var(--color-navy);
+}
 
 #root {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
+    height: 100%;
+    font-family: var(--font-main);
 }
