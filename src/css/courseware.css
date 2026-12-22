@@ -1,6 +1,6 @@
 /* ---------- The scaled screen ---------- */
 .stage-frame {
-    overflow: hidden;
+    overflow: clip; /* unlike "hidden", the browser can never scroll it */
     flex: none;
 }
 
@@ -8,7 +8,7 @@
     position: relative;
     width: 439px;
     height: 986px;
-    overflow: hidden;
+    overflow: clip;
     background: #fff;
     transform-origin: top right;
 }
@@ -67,11 +67,9 @@ h2.text {
     border-radius: 16px;
     background: var(--color-navy);
     color: #fff;
-    box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
 }
 
 .pill-button {
-    border: 3px solid var(--color-navy);
     border-radius: 37px;
     background: #e9f2fd;
     color: var(--color-navy);
@@ -147,6 +145,11 @@ h2.text {
     inset: 0;
     z-index: 5;
     animation: fade 0.2s ease-out;
+}
+
+.modal__content {
+    inset: 0;
+    animation: pop-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15);
 }
 
 .modal__panel {
@@ -249,9 +252,9 @@ h2.text {
 }
 
 .topic {
-    border: 3px solid var(--color-navy);
     border-radius: 10px;
     background: rgb(42 82 119 / 76%);
+    transition: background 0.3s;
     color: #fdfdfe;
     font-size: 19px;
     line-height: 1.05;
@@ -262,7 +265,6 @@ h2.text {
 }
 
 .topic--active {
-    border-color: #fff;
     background: #80b6e5;
 }
 
@@ -290,7 +292,7 @@ h2.text {
 
 .scroll-thumb {
     border-radius: 9px;
-    transition: top 0.25s;
+    transition: top 0.55s;
 }
 
 .flip-card {
@@ -317,7 +319,7 @@ h2.text {
 }
 
 .chip {
-    border: 1px solid #b9b9b9;
+    transition: background 0.25s;
     border-radius: 64px;
     background: #fff;
     color: #000;
@@ -326,13 +328,11 @@ h2.text {
 }
 
 .chip--on {
-    border-color: #6f9195;
-    background: #cae7e6;
+    background: #b5dfde;
 }
 
 .chip--wrong {
-    border-color: #bf6e6e;
-    background: #fbe7e5;
+    background: #f8cfca;
 }
 
 .tag {
@@ -353,8 +353,8 @@ h2.text {
 }
 
 .option {
-    border: 2px solid transparent;
     border-radius: 100px;
+    transition: background 0.25s;
     background: var(--color-white);
     color: var(--color-navy);
     box-shadow: 0 3px 4.5px rgb(0 0 0 / 13%);
@@ -368,13 +368,11 @@ h2.text {
 
 .option--on,
 .option--right {
-    border-color: #6eb8bf;
-    background: #e5f9fb;
+    background: #c8eff1;
 }
 
 .option--wrong {
-    border-color: #bf6e6e;
-    background: #fbe7e5;
+    background: #f8cfca;
     color: #772a2a;
 }
 
@@ -435,7 +433,7 @@ h2.text {
 .sortable {
     cursor: grab;
     touch-action: none;
-    transition: top 0.18s;
+    transition: top 0.3s, background 0.25s;
 }
 
 .sortable--dragging {
@@ -463,13 +461,6 @@ h2.text {
     font-size: 18px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    * {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-
 /* ---------- Introduction ---------- */
 .goal-title {
     display: block;
@@ -479,9 +470,8 @@ h2.text {
 }
 
 .start-button {
-    border: 6px solid var(--color-navy);
     border-radius: 16px;
-    background: #7f99b1;
+    background: var(--color-navy);
     color: #fff;
     font-size: 28px;
 }
@@ -500,14 +490,9 @@ h2.text {
     background: #e6edff;
 }
 
-.swipe {
-    inset: 0;
-    touch-action: pan-y;
-}
 
 .scroll-area {
-    cursor: ns-resize;
-    touch-action: none;
+    cursor: grab;
 }
 
 .fade-in {
@@ -518,8 +503,7 @@ h2.text {
     animation: pulse 1.4s ease-in-out infinite;
 }
 
-.big-number,
-.small-number {
+.big-number {
     display: grid;
     place-items: center;
     border-radius: 50%;
@@ -527,13 +511,8 @@ h2.text {
     font-size: 59px;
 }
 
-.big-number {
-    background: #0ac0ff;
+.big-number--current {
     box-shadow: 0 0 20px rgb(255 255 255 / 80%);
-}
-
-.small-number {
-    font-size: 45px;
 }
 
 /* ---------- Red flags dialog ---------- */

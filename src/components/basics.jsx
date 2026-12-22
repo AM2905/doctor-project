@@ -1,5 +1,6 @@
 import art from "./art";
 import boxes from "../data/artBoxes.json";
+import { onBackground } from "../onBackground";
 
 // `at` is [x, y, width, height], copied from the Figma frame.
 function place([left, top, width, height], rotate) {
@@ -96,11 +97,13 @@ export function CloseButton({ at, onClick }) {
   );
 }
 
-export function Modal({ at, shade = "rgb(42 82 119 / 77%)", children, label }) {
+export function Modal({ at, shade = "rgb(42 82 119 / 77%)", children, label, onClose }) {
   return (
     <div className="abs modal" role="dialog" aria-modal="true" aria-label={label} style={{ background: shade }}>
-      <Box at={at} className="modal__panel" />
-      {children}
+      <div className="abs modal__content" onClick={onBackground(onClose)}>
+        <Box at={at} className="modal__panel" />
+        {children}
+      </div>
     </div>
   );
 }

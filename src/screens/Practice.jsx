@@ -6,22 +6,42 @@ import { CASE_STORY, QUESTIONS } from "../data/practice";
 
 const NAVY = "#2a5277";
 const NEXT_DELAY = 1500; // how long a correct answer stays on screen, in milliseconds
+// A correct answer moves on by itself, after a moment to see that it is right.
+function useNextWhenRight(status, paused, onNext) {
+  const goNext = useRef(onNext);
+  useEffect(() => {
+    goNext.current = onNext;
+  });
+  useEffect(() => {
+    if (status !== "right" || paused) return;
+    const timer = setTimeout(() => goNext.current(), NEXT_DELAY);
+    return () => clearTimeout(timer);
+  }, [status, paused]);
+}
+
 const same = (a, b) => a.length === b.length && a.every((value) => b.includes(value));
 const toggle = (list, value) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
+
+// "wrong" allows another try. "shown" means that the answer is on the screen.
+const MESSAGES = {
+  right: "נכון מאוד!",
+  wrong: "לא מדויק, נסו שוב",
+  shown: "לא מדויק. זו התשובה הנכונה",
+};
 
 function Feedback({ y, status }) {
   if (!status) return null;
   return (
     <div className="abs feedback" role="status" style={{ top: y, left: 0, width: 439, textAlign: "center", color: status === "right" ? "#187a55" : "#a33c3c" }}>
-      {status === "right" ? "נכון מאוד!" : "לא מדויק, נסו שוב"}
+      {MESSAGES[status]}
     </div>
   );
 }
 
 function CheckButton({ y, status, disabled, onCheck, onNext }) {
   return (
-    <Tap at={[31, y, 382, 49]} className="check-button" disabled={disabled} onClick={status === "right" ? onNext : onCheck}>
-      {status === "right" ? "המשך" : "בדיקה"}
+    <Tap at={[31, y, 382, 49]} className="check-button" disabled={disabled || status === "right"} onClick={status === "shown" ? onNext : onCheck}>
+      {status === "shown" ? "המשך" : "בדיקה"}
     </Tap>
   );
 }
@@ -32,17 +52,7 @@ function Single({ question, paused, onNext }) {
   const top = question.patient ? 645 : question.heading ? 437 : 354;
   const gap = 80;
   const end = top + question.options.length * gap;
-
-  // There is no continue button here: a correct answer moves on by itself.
-  const goNext = useRef(onNext);
-  useEffect(() => {
-    goNext.current = onNext;
-  });
-  useEffect(() => {
-    if (status !== "right" || paused) return;
-    const timer = setTimeout(() => goNext.current(), NEXT_DELAY);
-    return () => clearTimeout(timer);
-  }, [status, paused]);
+  useNextWhenRight(status, paused, onNext);
 
   return (
     <>
@@ -80,15 +90,24 @@ function Single({ question, paused, onNext }) {
   );
 }
 
-function Multi({ question, onNext }) {
+function Multi({ question, paused, onNext }) {
   const [chosen, setChosen] = useState([]);
   const [status, setStatus] = useState(null);
   const y = 301 + question.options.length * 71 + 12;
+  const { answers, alsoCorrect = [] } = question;
+  useNextWhenRight(status, paused, onNext);
+
+  // After a wrong check, the correct answers are green and the mistakes are red.
+  function look(index) {
+    const picked = chosen.includes(index);
+    if (status !== "shown") return picked ? "option--on" : "";
+    if (answers.includes(index) || alsoCorrect.includes(index)) return "option--right";
+    return picked ? "option--wrong" : "";
+  }
 
   function check() {
-    const { answers, alsoCorrect = [] } = question;
     const right = same(chosen, answers) || (alsoCorrect.length > 0 && (same(chosen, alsoCorrect) || same(chosen, [...alsoCorrect, ...answers])));
-    setStatus(right ? "right" : "wrong");
+    setStatus(right ? "right" : "shown");
   }
 
   return (
@@ -99,11 +118,11 @@ function Multi({ question, onNext }) {
         <Tap
           key={option}
           at={[28, 301 + index * 71, 386, 59]}
-          className={`option ${chosen.includes(index) ? "option--on" : ""}`}
+          className={`option ${look(index)}`}
           aria-pressed={chosen.includes(index)}
-          disabled={status === "right"}
+          disabled={status !== null}
           style={{ fontSize: 15 }}
-          onClick={() => { setChosen(toggle(chosen, index)); setStatus(null); }}
+          onClick={() => setChosen(toggle(chosen, index))}
         >
           <span className="option__mark option__mark--square" />
           {option}
@@ -115,7 +134,7 @@ function Multi({ question, onNext }) {
   );
 }
 
-function Order({ question, onNext }) {
+function Order({ question, paused, onNext }) {
   const [order, setOrder] = useState(question.start);
   const [status, setStatus] = useState(null);
   const [drag, setDrag] = useState(null);
@@ -123,20 +142,28 @@ function Order({ question, onNext }) {
   const TOP = 352;
   const GAP = 71;
   const y = TOP + order.length * GAP + 34;
+  useNextWhenRight(status, paused, onNext);
+
+  // A wrong order slides into the correct one.
+  function check() {
+    const correct = order.map((item, index) => index);
+    const right = order.every((item, index) => item === index);
+    setOrder(correct);
+    setStatus(right ? "right" : "shown");
+  }
 
   function move(from, to) {
     if (to < 0 || to >= order.length || from === to) return;
     const next = [...order];
     next.splice(to, 0, next.splice(from, 1)[0]);
     setOrder(next);
-    setStatus(null);
   }
 
   // The stage is scaled, so screen pixels are converted to design pixels.
   const toDesign = (pixels) => (pixels * 439) / area.current.getBoundingClientRect().width;
 
   function down(event, item) {
-    if (status === "right") return;
+    if (status) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     setDrag({ item, startY: event.clientY, startIndex: order.indexOf(item), offset: 0 });
   }
@@ -157,7 +184,7 @@ function Order({ question, onNext }) {
         const index = order.indexOf(item);
         const dragging = drag?.item === item;
         const top = dragging ? TOP + drag.startIndex * GAP + drag.offset : TOP + index * GAP;
-        const result = status && (item === index ? "option--right" : "option--wrong");
+        const result = status && "option--right";
         return (
           <Tap
             key={text}
@@ -171,7 +198,7 @@ function Order({ question, onNext }) {
             onPointerCancel={() => setDrag(null)}
             onKeyDown={(event) => {
               const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
-              if (step && status !== "right") {
+              if (step && !status) {
                 event.preventDefault();
                 move(index, index + step);
               }
@@ -183,22 +210,23 @@ function Order({ question, onNext }) {
           </Tap>
         );
       })}
-      <CheckButton y={y} status={status} onCheck={() => setStatus(order.every((item, i) => item === i) ? "right" : "wrong")} onNext={onNext} />
+      <CheckButton y={y} status={status} onCheck={check} onNext={onNext} />
       <Feedback y={y + 54} status={status} />
     </div>
   );
 }
 
-function Pick({ question, onNext }) {
+function Pick({ question, paused, onNext }) {
   const [chosen, setChosen] = useState([]);
   const [status, setStatus] = useState(null);
   const { options } = question;
   const lines = options.filter((option) => option.line);
+  useNextWhenRight(status, paused, onNext);
 
   function check() {
     const allNeeded = options.every((option, index) => !option.line || chosen.includes(index));
     const noneWrong = chosen.every((index) => options[index].line || options[index].neutral);
-    setStatus(allNeeded && noneWrong ? "right" : "wrong");
+    setStatus(allNeeded && noneWrong ? "right" : "shown");
   }
 
   return (
@@ -207,20 +235,24 @@ function Pick({ question, onNext }) {
       <Text at={[0, 207, 439, 40]} size={18} color="#6f7780">(לחצו על הפריטים המתאימים)</Text>
       <Box at={[31, 259, 386, 273]} className="referral">
         <ul>
-          {lines.map((option) => (
-            <li key={option.line} className={chosen.includes(options.indexOf(option)) ? "referral__on" : ""}>
-              {chosen.includes(options.indexOf(option)) ? option.line : "..........................."}
-            </li>
-          ))}
+          {lines.map((option) => {
+            const written = status === "shown" || chosen.includes(options.indexOf(option));
+            return (
+              <li key={option.line} className={written ? "referral__on" : ""}>
+                {written ? option.line : "..........................."}
+              </li>
+            );
+          })}
         </ul>
         <span className="referral__rings" />
       </Box>
       <div className="abs picks">
         {options.map((option, index) => {
-          const on = chosen.includes(index);
-          const wrong = status === "wrong" && on && !option.line && !option.neutral;
+          const picked = chosen.includes(index);
+          const wrong = status === "shown" && picked && !option.line && !option.neutral;
+          const on = picked || (status === "shown" && Boolean(option.line));
           return (
-            <button key={option.text} type="button" className={`tap chip ${on ? "chip--on" : ""} ${wrong ? "chip--wrong" : ""}`} aria-pressed={on} disabled={status === "right"} onClick={() => { setChosen(toggle(chosen, index)); setStatus(null); }}>
+            <button key={option.text} type="button" className={`tap chip ${on ? "chip--on" : ""} ${wrong ? "chip--wrong" : ""}`} aria-pressed={on} disabled={status !== null} onClick={() => setChosen(toggle(chosen, index))}>
               {option.text}
             </button>
           );
@@ -270,7 +302,9 @@ function Practice() {
           <Box at={[347, 774, 119, 119]} style={{ borderRadius: "50%", background: "rgb(110 184 191 / 21%)" }} />
         </>
       )}
-      <Question key={index} question={question} paused={dialog !== null} onNext={next} />
+      <div key={index} className="question-in">
+        <Question question={question} paused={dialog !== null} onNext={next} />
+      </div>
       <Box at={question.patient ? [43, 576, 363, 9] : [48, 118, 363, 9]} className="quiz-progress" role="progressbar" aria-label="התקדמות בתרגול" aria-valuenow={index + 1} aria-valuemin={1} aria-valuemax={QUESTIONS.length}>
         <span style={{ width: `${progress}%` }} />
       </Box>
@@ -284,14 +318,14 @@ function Practice() {
       />
 
       {dialog === "intro" && (
-        <Modal at={[22, 213, 397, 542]} shade="rgb(70 108 144 / 64%)" label="תרגול">
+        <Modal at={[22, 213, 397, 542]} shade="rgb(70 108 144 / 64%)" label="תרגול" onClose={() => setDialog(null)}>
           <Art name="doctor-idea" move={[0, 64]} />
           <Text at={[45, 540, 351, 64]} size={24} color="#263e53">הגיע הזמן לתרגל מה שלמדתם!</Text>
           <NavyButton at={[119, 630, 214, 57]} onClick={() => setDialog(null)}>בואו נתחיל</NavyButton>
         </Modal>
       )}
       {dialog === "home" && (
-        <Modal at={[29, 343, 388, 290]} shade="rgb(42 82 119 / 82%)" label="חזרה למסך הבית">
+        <Modal at={[29, 343, 388, 290]} shade="rgb(42 82 119 / 82%)" label="חזרה למסך הבית" onClose={() => setDialog(null)}>
           <Art name="icon-home-dialog" />
           <Text as="h2" at={[60, 449, 324, 39]} size={21} color={NAVY}>חזרה למסך הבית</Text>
           <Text at={[52, 492, 336, 60]} size={20} color={NAVY}>האם ברצונכם לחזור למסך הבית ולאפס את התקדמות השאלות?</Text>
@@ -300,7 +334,7 @@ function Practice() {
         </Modal>
       )}
       {dialog === "case" && (
-        <Modal at={[38, 203, 370, 598]} shade="rgb(42 82 119 / 55%)" label="המידע על המטופל">
+        <Modal at={[38, 203, 370, 598]} shade="rgb(42 82 119 / 55%)" label="המידע על המטופל" onClose={() => setDialog(null)}>
           <Art name="case-avatar" />
           <Text at={[66, 370, 314, 190]} size={23} color={NAVY}>{CASE_STORY[0]}</Text>
           <Text at={[70, 590, 308, 100]} size={23} color={NAVY}>{CASE_STORY[1]}</Text>
