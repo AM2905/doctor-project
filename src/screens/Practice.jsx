@@ -243,7 +243,7 @@ function Referral({ items }) {
   const [x, y, width, height] = NOTEBOOK;
   return (
     <>
-      <Box at={[x, y, width, NOTEBOOK_TOP]} className="referral" style={picture} />
+      <Box at={[x, y, width, NOTEBOOK_TOP + 1]} className="referral" style={picture} />
       <Box at={[x, y + NOTEBOOK_TOP, width, height - NOTEBOOK_TOP]} className="referral referral__bottom" style={picture} />
       <Box at={[62, y + 46, 322, height - 88]}>
         <ul className="referral__list" style={{ height: "100%" }} aria-live="polite">
