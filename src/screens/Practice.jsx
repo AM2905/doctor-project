@@ -1,10 +1,11 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowButton, Art, Box, CloseButton, Modal, NavyButton, Tap, Text } from "../components/basics";
 import TopBar from "../components/TopBar";
 import { CASE_STORY, QUESTIONS } from "../data/practice";
 
 const NAVY = "#2a5277";
+const NEXT_DELAY = 1500; // how long a correct answer stays on screen, in milliseconds
 const same = (a, b) => a.length === b.length && a.every((value) => b.includes(value));
 const toggle = (list, value) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
 
@@ -25,12 +26,24 @@ function CheckButton({ y, status, disabled, onCheck, onNext }) {
   );
 }
 
-function Single({ question, onNext }) {
+function Single({ question, paused, onNext }) {
   const [chosen, setChosen] = useState(null);
   const status = chosen === null ? null : chosen === question.answer ? "right" : "wrong";
   const top = question.patient ? 645 : question.heading ? 437 : 354;
   const gap = 80;
   const end = top + question.options.length * gap;
+
+  // There is no continue button here: a correct answer moves on by itself.
+  const goNext = useRef(onNext);
+  useEffect(() => {
+    goNext.current = onNext;
+  });
+  useEffect(() => {
+    if (status !== "right" || paused) return;
+    const timer = setTimeout(() => goNext.current(), NEXT_DELAY);
+    return () => clearTimeout(timer);
+  }, [status, paused]);
+
   return (
     <>
       {question.patient && (
@@ -63,9 +76,6 @@ function Single({ question, onNext }) {
       {question.patient
         ? status === "wrong" && <Box at={[120, 530, 200, 34]} className="feedback-pill" role="status">לא מדויק, נסו שוב</Box>
         : <Feedback y={end + 4} status={status} />}
-      {status === "right" && (
-        <NavyButton at={question.patient ? [137, 500, 165, 50] : [137, end + 40, 165, 57]} onClick={onNext}>המשך</NavyButton>
-      )}
     </>
   );
 }
@@ -260,7 +270,7 @@ function Practice() {
           <Box at={[347, 774, 119, 119]} style={{ borderRadius: "50%", background: "rgb(110 184 191 / 21%)" }} />
         </>
       )}
-      <Question key={index} question={question} onNext={next} />
+      <Question key={index} question={question} paused={dialog !== null} onNext={next} />
       <Box at={question.patient ? [43, 576, 363, 9] : [48, 118, 363, 9]} className="quiz-progress" role="progressbar" aria-label="התקדמות בתרגול" aria-valuenow={index + 1} aria-valuemin={1} aria-valuemax={QUESTIONS.length}>
         <span style={{ width: `${progress}%` }} />
       </Box>
