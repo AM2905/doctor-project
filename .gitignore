@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Licensed font: never commit it (the publish step adds it from a GitHub secret)
+public/fonts/

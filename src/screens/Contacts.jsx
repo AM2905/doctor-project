@@ -1,0 +1,178 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Art, Box, Check, NavyButton, Tap, Text, Wood } from "../components/basics";
+import TopBar from "../components/TopBar";
+import { AREAS, CLINICS, COMMANDS, CONTACTS, FIELDS, FIELD_COLORS } from "../data/contacts";
+import { useProgress } from "../progress";
+
+function PhoneIcon({ color }) {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+      <path fill={color} d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1z" />
+    </svg>
+  );
+}
+
+function Ringing({ onAnswer }) {
+  return (
+    <>
+      <Box at={[63, 116, 319, 36]} className="white-card" />
+      <Text at={[63, 116, 318, 36]} size={22} color="#263e53">- תענו לטלפון -</Text>
+      <Tap at={[84, 320, 272, 286]} label="מענה לטלפון" className="glow" onClick={onAnswer}>
+        <Art name="phone-top" at={[0, 0, 272, 286]} />
+      </Tap>
+    </>
+  );
+}
+
+function Answered({ onNext }) {
+  return (
+    <>
+      <Art name="phone-base" />
+      <Art name="handset" />
+      <NavyButton onClick={onNext}>המשך</NavyButton>
+    </>
+  );
+}
+
+function ContactList({ seen, setSeen, onNext }) {
+  const [open, setOpen] = useState(null);
+  const finished = seen.length === CONTACTS.length;
+
+  function show(index) {
+    setOpen(open === index ? null : index);
+    setSeen(seen.includes(index) ? seen : [...seen, index]);
+  }
+
+  return (
+    <>
+      <Art name="handset" move={[0, -82]} />
+      <div className="abs contact-list">
+        <p>לחצו על איש הקשר כדי ללמוד</p>
+        {CONTACTS.map((contact, index) => (
+          <button key={contact.title} type="button" className="tap contact" aria-expanded={open === index} onClick={() => show(index)}>
+            <span className="contact__row">
+              <span className="contact__picture">
+                <Art name={`contact-${index + 1}`} at={[0, 0, 74, 76]} />
+                {seen.includes(index) && <Check at={[44, 0, 34, 36]} />}
+              </span>
+              <span className="contact__title">{contact.title}</span>
+              <span className="contact__number" style={{ background: contact.color, color: contact.ink }}>
+                {index + 1} <PhoneIcon color={contact.ink} />
+              </span>
+            </span>
+            {open === index && (
+              <span className="contact__text fade-in" style={{ background: contact.color }}>
+                {contact.headline && <strong>{contact.headline}</strong>}
+                {contact.text}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+      {finished && (
+        <>
+          <Box at={[16, 786, 406, 93]} style={{ background: "#fff2bf", borderRadius: 12 }} />
+          <Art name="doctors" />
+          <Text at={[28, 791, 281, 84]} size={15} color="#000" align="start">
+            {"הפרעות אכילה מטופלות במרפאות ייעודיות (מרפאה מרכזית וחיל האוויר)\nבמעקב משותף של הקב״ן והתזונאית."}
+          </Text>
+          <NavyButton onClick={onNext}>המשך</NavyButton>
+        </>
+      )}
+    </>
+  );
+}
+
+function Chips({ options, value, onChange, label }) {
+  return (
+    <div className="chips" role="group" aria-label={label}>
+      <span>{label}:</span>
+      <div>
+        {options.map((option) => (
+          <button key={option} type="button" className={`tap chip ${option === value ? "chip--on" : ""}`} aria-pressed={option === value} onClick={() => onChange(option)}>
+            {option}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ClinicFinder({ onNext }) {
+  const [area, setArea] = useState("מרכז");
+  const [field, setField] = useState("גסטרו");
+  const results = CLINICS.filter((clinic) => clinic.area === area && clinic.fields.includes(field));
+  return (
+    <>
+      <Box at={[119, 97, 206, 34]} className="pill-title">תזונאים במרפאות</Box>
+      <Text at={[-1, 128, 439, 33]} size={18} color="#5c5c5c">בחרו אזור ותחום כדי למצוא מרפאה</Text>
+      <Box at={[9, 159, 422, 152]} className="cream finder">
+        <Chips label="אזור" options={AREAS} value={area} onChange={setArea} />
+        <hr />
+        <Chips label="תחום" options={FIELDS} value={field} onChange={setField} />
+      </Box>
+      <Box at={[9, 322, 422, 410]} className="cream results" aria-live="polite">
+        <p>{results.length} תוצאות נמצאו : {area} , {field}</p>
+        {!results.length && <div className="results__empty">לא נמצאו מרפאות. נסו אזור או תחום אחר.</div>}
+        {results.map((clinic) => (
+          <article key={clinic.name}>
+            <div>
+              <h2>{clinic.name}</h2>
+              {clinic.fields.map((name) => (
+                <span key={name} className="tag" style={{ background: FIELD_COLORS[name] }}>{name === "רגיל/כללי" ? "רגיל" : name}</span>
+              ))}
+              {clinic.note && <span className="tag" style={{ background: "#efdebe" }}>{clinic.note}</span>}
+            </div>
+            <span className="results__picture"><Art name="clinic" at={[0, 0, 86, 66]} /></span>
+          </article>
+        ))}
+      </Box>
+      <NavyButton onClick={onNext}>המשך</NavyButton>
+    </>
+  );
+}
+
+function CommandList({ onNext }) {
+  return (
+    <>
+      <Box at={[80, 103, 278, 34]} className="pill-title">תזונאים בפיקודים ובזרועות</Box>
+      <ul className="abs commands">
+        {COMMANDS.map((name) => (
+          <li key={name}>
+            <span><Art name="icon-cross" at={[0, 0, 52, 50]} /></span>
+            {name}
+          </li>
+        ))}
+      </ul>
+      <NavyButton onClick={onNext}>המשך</NavyButton>
+    </>
+  );
+}
+
+function Contacts() {
+  const navigate = useNavigate();
+  const { complete } = useProgress();
+  const [page, setPage] = useState(0);
+  const [seen, setSeen] = useState([]);
+  const next = () => setPage(page + 1);
+
+  function finish() {
+    complete("contacts");
+    navigate("/menu");
+  }
+
+  return (
+    <main>
+      <Wood />
+      {page === 0 && <Ringing onAnswer={next} />}
+      {page === 1 && <Answered onNext={next} />}
+      {page === 2 && <ContactList seen={seen} setSeen={setSeen} onNext={next} />}
+      {page === 3 && <ClinicFinder onNext={next} />}
+      {page === 4 && <CommandList onNext={finish} />}
+      <TopBar onHome={() => navigate("/menu")} onBack={page > 2 ? () => setPage(page - 1) : undefined} />
+    </main>
+  );
+}
+
+export default Contacts;

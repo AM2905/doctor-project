@@ -40,6 +40,18 @@ jobs:
         with:
           node-version: 20.x
           cache: 'npm'
+      # The font license does not allow the file in a public repository,
+      # so it is kept in a secret and added only to the published site.
+      - name: Add the licensed font
+        env:
+          YARDEN_FONT_BASE64: ${{ secrets.YARDEN_FONT_BASE64 }}
+        run: |
+          if [ -n "$YARDEN_FONT_BASE64" ]; then
+            mkdir -p public/fonts
+            echo "$YARDEN_FONT_BASE64" | base64 -d > public/fonts/yarden-regular.woff2
+          else
+            echo "::warning::The YARDEN_FONT_BASE64 secret is missing, so the site uses a fallback font."
+          fi
       - name: npm install + npm run build
         run: |
           npm ci

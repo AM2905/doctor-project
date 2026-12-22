@@ -1,16 +1,29 @@
-# React + Vite
+# תזונה כחלק מהטיפול
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Hebrew courseware for doctors, built with React and Vite.
 
-Currently, two official plugins are available:
+## Run it on your computer
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```
+npm install
+npm run dev
+```
 
-## React Compiler
+## Where things are
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Folder | What is in it |
+| --- | --- |
+| `src/screens` | One file for each part of the courseware |
+| `src/data` | The texts, questions and answers. Change wording here |
+| `src/assets/art` | The pictures from Figma |
+| `src/components` | Shared pieces such as buttons, the top bar and pop-ups |
+| `src/css` | Colors, fonts and styles |
 
-## Expanding the ESLint configuration
+## The font
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The Yarden font is licensed, so it must never be added to this public repository.
+
+- On your computer: put `yarden-regular.woff2` in `public/fonts/`. Git ignores that folder.
+- On the published site: the `YARDEN_FONT_BASE64` secret in the repository settings holds the font, and the publish step adds it.
+
+Without the font, everything still works with a regular font.
