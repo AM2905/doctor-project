@@ -781,6 +781,7 @@ h2.text {
 }
 
 .results .tag {
+    margin-bottom: 3px;
     margin-inline-end: 6px;
 }
 
