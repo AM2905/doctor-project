@@ -316,7 +316,7 @@ function Case({ onNext }) {
       <Text at={[27, 345, 385, 145]} size={23} color={NAVY}>{CASE_STORY[0]}</Text>
       <Text at={[27, 515, 385, 70]} size={23} color={NAVY}>{CASE_STORY[1]}</Text>
       <Text at={[20, 598, 399, 90]} size={23} color={NAVY}>
-        תוכלו ללחוץ על אייקון <span className="inline-avatar"><Art name="case-avatar" at={[0, 0, 55, 58]} /></span> בשביל המידע
+        תוכלו ללחוץ על אייקון <span className="inline-avatar keep"><Art name="case-avatar" at={[0, 0, 55, 58]} /></span> בשביל המידע
       </Text>
       <ArrowButton at={[188, 762, 64, 64]} to="left" onClick={onNext} />
     </>

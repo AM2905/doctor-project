@@ -106,6 +106,25 @@ h2.text {
     border-radius: 50%;
 }
 
+.full-screen {
+    background: rgb(251 252 255 / 92%);
+    color: #2a5277;
+}
+
+.full-screen--light {
+    background: none;
+    color: #fbfcff;
+}
+
+.full-screen svg {
+    display: block;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 .slide {
     transition: left 0.3s;
 }
@@ -650,6 +669,14 @@ h2.text {
     display: flex;
     align-items: center;
     height: 76px;
+}
+
+/* Pictures with their own piece of wood fade into the desk behind them. */
+.soft-edges {
+    mask-image:
+        linear-gradient(transparent, #000 5% 95%, transparent),
+        linear-gradient(to right, transparent, #000 7% 93%, transparent);
+    mask-composite: intersect;
 }
 
 .contact__picture {

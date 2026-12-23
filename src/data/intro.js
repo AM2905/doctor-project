@@ -8,11 +8,11 @@ export const GOALS = [
 ];
 
 export const PLASTERS = [
-  { text: "עצירות", color: "#b3dfcd", ring: "#84c7ab", icon: "icon-intestine", y: 317 },
-  { text: "מחלות מטבוליות", color: "#ffd59b", ring: "#dca55a", icon: "icon-drop", y: 409 },
-  { text: "חשד להפרעת אכילה", color: "#b1defa", ring: "#4a9acc", icon: "icon-head", y: 499 },
-  { text: "עודף משקל", color: "#b3c2f2", ring: "#677dc5", icon: "icon-scale", y: 591 },
-  { text: "אנמיה וחסרים תזונתיים", color: "#b3e5f2", ring: "#61b3c8", icon: "icon-tube", y: 681 },
+  { text: "עצירות", color: "#b3dfcd", ring: "#84c7ab", icon: "icon-intestine", y: 308 },
+  { text: "מחלות מטבוליות", color: "#ffd59b", ring: "#dca55a", icon: "icon-drop", y: 400 },
+  { text: "חשד להפרעת אכילה", color: "#b1defa", ring: "#4a9acc", icon: "icon-head", y: 492 },
+  { text: "עודף משקל", color: "#b3c2f2", ring: "#677dc5", icon: "icon-scale", y: 584 },
+  { text: "אנמיה וחסרים תזונתיים", color: "#b3e5f2", ring: "#61b3c8", icon: "icon-tube", y: 676 },
 ];
 
 export const POPULATIONS = [

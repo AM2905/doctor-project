@@ -215,7 +215,7 @@
 /* ---------- Bandages ---------- */
 .plaster-cover {
     overflow: hidden;
-    border-radius: 38px;
+    border-radius: 41px;
     pointer-events: none;
     animation: uncover 0.8s ease-in-out both;
 }

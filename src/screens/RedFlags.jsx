@@ -113,7 +113,7 @@ function FlagDialog({ index, onClose, onMove }) {
 function FlagIcon({ name }) {
   const [, , width, height] = boxes[name];
   return (
-    <span className="flag-icon" style={{ width, height }}>
+    <span className="flag-icon keep" style={{ width, height }}>
       <Art name={name} at={[0, 0, width, height]} />
     </span>
   );
