@@ -8,7 +8,6 @@ import {
 } from "../data/intro";
 import boxes from "../data/artBoxes.json";
 import DoorPair from "../components/DoorPair";
-import FullScreenButton from "../components/FullScreenButton";
 import Person from "../components/Person";
 
 const INK = "#263e53";
@@ -400,7 +399,6 @@ function Intro() {
       <div key={index} className="page-in">
         <Step next={next} back={back} />
       </div>
-      <FullScreenButton at={[296, 914, 56, 56]} />
     </main>
   );
 }

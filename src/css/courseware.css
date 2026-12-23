@@ -106,25 +106,6 @@ h2.text {
     border-radius: 50%;
 }
 
-.full-screen {
-    background: rgb(251 252 255 / 92%);
-    color: #2a5277;
-}
-
-.full-screen--light {
-    background: none;
-    color: #fbfcff;
-}
-
-.full-screen svg {
-    display: block;
-    fill: none;
-    stroke: currentcolor;
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
 .slide {
     transition: left 0.3s;
 }
