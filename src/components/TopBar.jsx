@@ -1,5 +1,4 @@
 import { Art, Tap } from "./basics";
-import FullScreenButton from "./FullScreenButton";
 import { STATIONS } from "../data/stations";
 import { useProgress } from "../progress";
 
@@ -36,7 +35,6 @@ function TopBar({ onHome, onBack, right }) {
           <Art name="icon-back" at={[0, 0, 44, 44]} />
         </Tap>
       )}
-      <FullScreenButton at={onHome ? [66, 16, 44, 44] : [14, 16, 44, 44]} light />
       {right}
     </header>
   );
