@@ -8,6 +8,7 @@ import {
 } from "../data/intro";
 import boxes from "../data/artBoxes.json";
 import DoorPair from "../components/DoorPair";
+import FullScreenButton from "../components/FullScreenButton";
 import Person from "../components/Person";
 
 const INK = "#263e53";
@@ -111,20 +112,20 @@ function Plasters({ next, back }) {
       <Hint y={263}>לחצו על הפלסטרים כדי לגלות</Hint>
       {PLASTERS.map((item, index) =>
         opened.includes(index) ? (
-          <div key={item.text}>
-            <Box at={[63, item.y, 268, 75]} style={{ background: item.color, borderRadius: 38 }} />
-            <Box at={[79, item.y + 11, 56, 54]} keep style={{ background: "#fff", border: `2px solid ${item.ring}`, borderRadius: "50%" }} />
-            <Art name={item.icon} at={[89, item.y + 18, 36, 40]} fit="contain" />
-            <Text at={[142, item.y, 104, 75]} size={18} color={INK} align="start">{item.text}</Text>
-            <Box at={[69, item.y, 327, 75]} className="plaster-cover">
-              <Art name="plaster" at={[0, 0, 327, 75]} stretch />
+          <Box key={item.text} at={[66, item.y, 320, 82]} keep>
+            <Box at={[-3, 0, 268, 82]} style={{ background: item.color, borderRadius: 41 }} />
+            <Box at={[12, 13, 56, 56]} style={{ background: "#fff", border: `2px solid ${item.ring}`, borderRadius: "50%" }} />
+            <Art name={item.icon} at={[22, 21, 36, 40]} fit="contain" />
+            <Text at={[70, 0, 106, 82]} size={17} color={INK} align="start">{item.text}</Text>
+            <Box at={[0, 0, 320, 82]} className="plaster-cover">
+              <Art name="plaster" at={[0, 0, 320, 82]} />
             </Box>
-            <Art name="plaster-peel" at={[256, item.y - 13, 144, 98]} className="plaster-peel" stretch />
-            <Check at={[369, item.y - 5, 33, 34]} />
-          </div>
+            <Art name="plaster-peel" at={[186, -1, 135, 84]} className="plaster-peel" />
+            <Check at={[293, -5, 33, 34]} />
+          </Box>
         ) : (
-          <Tap key={item.text} at={[69, item.y, 327, 75]} label={`פלסטר ${index + 1}`} style={{ borderRadius: 38, overflow: "hidden" }} onClick={() => open(index)}>
-            <Art name="plaster" at={[0, 0, 327, 75]} stretch />
+          <Tap key={item.text} at={[66, item.y, 320, 82]} keep label={`פלסטר ${index + 1}`} style={{ borderRadius: 41, overflow: "hidden" }} onClick={() => open(index)}>
+            <Art name="plaster" at={[0, 0, 320, 82]} />
           </Tap>
         )
       )}
@@ -399,6 +400,7 @@ function Intro() {
       <div key={index} className="page-in">
         <Step next={next} back={back} />
       </div>
+      <FullScreenButton at={[296, 914, 56, 56]} />
     </main>
   );
 }

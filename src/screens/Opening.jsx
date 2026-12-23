@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Art, Backdrop, Box, Corridor, Group, Tap, Text } from "../components/basics";
+import FullScreenButton from "../components/FullScreenButton";
 import DoorPair from "../components/DoorPair";
 import { useAfter } from "../motion";
 
@@ -32,6 +33,7 @@ export function OpenScreen() {
       <Tap at={[73, 662, 294, 65]} className="pill-button" onClick={() => navigate("/entrance")}>
         להתחלת הלומדה
       </Tap>
+      <FullScreenButton at={[376, 16, 46, 46]} light />
     </main>
   );
 }
@@ -80,6 +82,7 @@ export function EntranceScreen() {
           <Text at={[24, 38, 390, 97]} size={25} color="#263e53">
             {"ברוכים הבאים למרפאה!\nלחצו על הדלת בשביל להכנס"}
           </Text>
+          <FullScreenButton at={[16, 914, 56, 56]} />
         </>
       )}
     </main>

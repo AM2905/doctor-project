@@ -59,8 +59,8 @@ function Answered({ onNext }) {
   return (
     <>
       <Group>
-        <Art name="phone-base" />
-        <Art name="handset" className="fade-in" />
+        <Art name="phone-base" className="soft-edges" />
+        <Art name="handset" className="soft-edges fade-in" />
       </Group>
       <NavyButton onClick={onNext}>המשך</NavyButton>
     </>
@@ -78,15 +78,15 @@ function ContactList({ seen, setSeen, onNext }) {
 
   return (
     <>
-      <Art name="handset" move={[0, -82]} />
+      <Art name="handset" move={[0, -82]} className="soft-edges" />
       <div className="abs contact-list">
         <p>לחצו על איש הקשר כדי ללמוד</p>
         {CONTACTS.map((contact, index) => (
           <button key={contact.title} type="button" className="tap contact" aria-expanded={open === index} onClick={() => show(index)}>
             <span className="contact__row">
-              <span className="contact__picture">
-                <Art name={`contact-${index + 1}`} at={[0, 0, 74, 76]} />
-                {seen.includes(index) && <Check at={[44, 0, 34, 36]} />}
+              <span className="contact__picture keep">
+                <Art name={`contact-${index + 1}`} at={[4, 5, 66, 66]} />
+                {seen.includes(index) && <Check at={[48, -8, 32, 34]} />}
               </span>
               <span className="contact__title">{contact.title}</span>
               <span className="contact__number" style={{ background: contact.color, color: contact.ink }}>
@@ -156,7 +156,7 @@ function ClinicFinder({ onNext }) {
               ))}
               {clinic.note && <span className="tag" style={{ background: "#efdebe" }}>{clinic.note}</span>}
             </div>
-            <span className="results__picture"><Art name="clinic" at={[0, 0, 86, 66]} /></span>
+            <span className="results__picture keep"><Art name="clinic" at={[0, 0, 86, 66]} /></span>
           </article>
         ))}
       </Box>
@@ -172,7 +172,7 @@ function CommandList({ onNext }) {
       <ul className="abs commands">
         {COMMANDS.map((name) => (
           <li key={name} className="rise">
-            <span><Art name="icon-cross" at={[0, 0, 52, 50]} /></span>
+            <span className="keep"><Art name="icon-cross" at={[0, 0, 52, 50]} /></span>
             {name}
           </li>
         ))}
