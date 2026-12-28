@@ -88,7 +88,7 @@ function Goals({ next }) {
         return (
           <div key={goal.title}>
             <Art name={goal.art} at={goal.at} stretch />
-            <Text at={[x + 14, y + 8, w - 28, h - 16]} size={18} color={INK}>
+            <Text at={[x + 18, y + 10, w - 36, h - 20]} size={16} color={INK}>
               <strong className="goal-title">{goal.title}</strong>
               {goal.text}
             </Text>
@@ -320,7 +320,7 @@ function Duties({ next, back }) {
   const [opened, open] = useOpened();
   return (
     <>
-      <Box at={[17, 37, 407, 832]} className="panel" />
+      <Box at={[10, 26, 419, 872]} className="panel" />
       <Title size={24}>אוכלוסיות ייחודיות</Title>
       <Person name="person-fighter" at={[299, 131, 114, 132]} />
       <Label art="label-medium" at={[299, 266, 114, 40]}>לוחמות</Label>

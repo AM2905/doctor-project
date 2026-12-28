@@ -511,8 +511,8 @@ a.tap {
 /* ---------- Introduction ---------- */
 .goal-title {
     display: block;
-    margin-bottom: 4px;
-    font-size: calc(var(--text) * 20px);
+    margin-bottom: 6px;
+    font-size: calc(var(--text) * 17.5px);
     font-weight: normal;
 }
 
