@@ -206,8 +206,8 @@ function Structure({ next, back }) {
           <Box at={[110, 536, 5, 40]} style={line} />
           <Box at={[335, 536, 5, 40]} style={line} />
           <Box at={[227, 562, 183, 127]} style={{ background: "#e9f2fb", borderRadius: 16 }} />
-          <Art name="icon-hospital" move={[-9, 0]} />
-          <Text at={[227, 628, 183, 56]} size={16} color="#000">{"טיפול פרטני במרפאות\n(גסטרו, בריאטריה, הריון והפרעות אכילה)"}</Text>
+          <Art name="icon-hospital" move={[-9, -6]} />
+          <Text at={[227, 630, 183, 54]} size={16} color="#000">{"טיפול פרטני במרפאות\n(גסטרו, בריאטריה, הריון והפרעות אכילה)"}</Text>
           <Box at={[41, 562, 165, 107]} style={{ background: "#e9f2fb", borderRadius: 16 }} />
           <Art name="icon-people" />
           <Text at={[41, 619, 165, 50]} size={16} color="#000">ליווי יחידות בפיקודים ובזרועות</Text>
