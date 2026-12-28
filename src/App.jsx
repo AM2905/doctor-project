@@ -12,6 +12,7 @@ import RedFlags from "./screens/RedFlags.jsx";
 import Contacts from "./screens/Contacts.jsx";
 import Practice from "./screens/Practice.jsx";
 import EndScreen from "./screens/EndScreen.jsx";
+import { openNewVersion } from "./newVersion";
 import { preload } from "./preload";
 import "./css/App.css";
 import "./css/courseware.css";
@@ -21,7 +22,9 @@ function App() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    preload().then(() => setReady(true));
+    Promise.all([openNewVersion(), preload()]).then(([reloading]) => {
+      if (!reloading) setReady(true);
+    });
   }, []);
 
   if (!ready) {
