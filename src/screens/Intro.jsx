@@ -222,8 +222,8 @@ function Structure({ next, back }) {
           מטה: תזונאית ראשית, רת״ח תזונת הלוחם, רת״ח תזונה מוסדית
         </Tap>
       )}
-      <Box at={[66, 708, 222, 75]} className="soft-bubble" style={{ "--tail": "185px" }} />
-      <Text at={[72, 723, 210, 44]} size={17} color="#000">צה&quot;ל פועל בתחום זה כ&quot;קופת חולים חמישית&quot;.</Text>
+      <Box at={[66, 696, 222, 84]} className="soft-bubble" style={{ "--tail": "185px" }} />
+      <Text at={[72, 706, 210, 64]} size={17} color="#000">צה&quot;ל פועל בתחום זה כ&quot;קופת חולים חמישית וגם כלשכת הבריאות&quot;.</Text>
       <DoctorBust at={[288, 716, 143, 159]} />
       <ArrowButton onClick={back} />
       {level === 2 && <NavyButton onClick={next}>המשך</NavyButton>}
