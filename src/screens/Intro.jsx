@@ -65,9 +65,13 @@ function DoctorBust({ at }) {
 
 function Hello({ next }) {
   return (
-    <DoctorTalk next={next}>
-      היי קוראים לי יואב ואני רופא במרפ״א, אני אלווה אתכם בלומדה הבאה!
-    </DoctorTalk>
+    <>
+      <DoctorTalk next={next}>
+        היי קוראים לי יואב ואני רופא במרפ״א, אני אלווה אתכם בלומדה הבאה!
+      </DoctorTalk>
+      {/* On this page, a press anywhere moves on. */}
+      <Tap at={[0, 0, 439, 986]} label="המשך" onClick={next} />
+    </>
   );
 }
 
@@ -128,10 +132,10 @@ function Plasters({ next, back }) {
           </Tap>
         )
       )}
-      <Text at={[53, 769, 347, 36]} size={18} color={INK}>מצבים אלא עשויים לנבוע מתזונה לקויה</Text>
-      <Box at={[22, 821, 356, 63]} className="white-card" />
-      <Text at={[30, 821, 339, 63]} size={18} color={INK}>
-        זיהוי מוקדם של בעיה תזונתית והפניה בזמן יכולים לקדם את הטיפול ולמנוע החמרה.
+      <Text at={[53, 769, 347, 36]} size={18} color={INK}>מצבים אלה עשויים לנבוע מתזונה לקויה</Text>
+      <Box at={[22, 817, 356, 75]} className="white-card" />
+      <Text at={[30, 817, 339, 75]} size={18} color={INK}>
+        זיהוי מוקדם של בעיה תזונתית והפניה בזמן לתזונאי/ת יכולים לקדם את הטיפול ולמנוע החמרה.
       </Text>
       <Bulb at={[384, 830, 46, 46]} />
       <ArrowButton onClick={back} />
@@ -201,9 +205,9 @@ function Structure({ next, back }) {
           <Box at={[110, 536, 230, 5]} style={line} />
           <Box at={[110, 536, 5, 40]} style={line} />
           <Box at={[335, 536, 5, 40]} style={line} />
-          <Box at={[245, 562, 165, 107]} style={{ background: "#e9f2fb", borderRadius: 16 }} />
-          <Art name="icon-hospital" />
-          <Text at={[245, 619, 165, 50]} size={16} color="#000">טיפול פרטני במרפאות</Text>
+          <Box at={[227, 562, 183, 127]} style={{ background: "#e9f2fb", borderRadius: 16 }} />
+          <Art name="icon-hospital" move={[-9, -6]} />
+          <Text at={[227, 630, 183, 54]} size={16} color="#000">{"טיפול פרטני במרפאות\n(גסטרו, בריאטריה, הריון והפרעות אכילה)"}</Text>
           <Box at={[41, 562, 165, 107]} style={{ background: "#e9f2fb", borderRadius: 16 }} />
           <Art name="icon-people" />
           <Text at={[41, 619, 165, 50]} size={16} color="#000">ליווי יחידות בפיקודים ובזרועות</Text>
@@ -214,13 +218,13 @@ function Structure({ next, back }) {
         <Text as="span" at={[93, 0, 213, 79]} size={18} color="#000" align="start">{"ענף בריאות הצבא\nמפקדת קצין הרפואה הראשי"}</Text>
       </Tap>
       {level >= 1 && (
-        <Tap at={[140, 454, 169, 63]} className={level === 1 ? "glow-box" : ""} disabled={level > 1} onClick={() => setLevel(2)} style={{ background: "#098695", color: "#fff", borderRadius: 16, fontSize: 21 }}>
-          מערך התזונה
+        <Tap at={[62, 454, 326, 63]} className={level === 1 ? "glow-box" : ""} disabled={level > 1} onClick={() => setLevel(2)} style={{ background: "#098695", color: "#fff", borderRadius: 16, fontSize: 21, lineHeight: 1.15 }}>
+          מטה: תזונאית ראשית, רת״ח תזונת הלוחם, רת״ח תזונה מוסדית
         </Tap>
       )}
-      <Box at={[95, 689, 222, 79]} className="soft-bubble" style={{ "--tail": "160px" }} />
-      <Text at={[102, 706, 210, 44]} size={17} color="#000">צה&quot;ל פועל בתחום זה כ&quot;קופת חולים חמישית&quot;.</Text>
-      <DoctorBust at={[280, 708, 143, 167]} />
+      <Box at={[66, 708, 222, 75]} className="soft-bubble" style={{ "--tail": "185px" }} />
+      <Text at={[72, 723, 210, 44]} size={17} color="#000">צה&quot;ל פועל בתחום זה כ&quot;קופת חולים חמישית&quot;.</Text>
+      <DoctorBust at={[288, 716, 143, 159]} />
       <ArrowButton onClick={back} />
       {level === 2 && <NavyButton onClick={next}>המשך</NavyButton>}
     </>
@@ -230,9 +234,9 @@ function Structure({ next, back }) {
 function Knowledge({ next, back }) {
   const [opened, open] = useOpened();
   const groups = [
-    { text: "משרתים בעלי גורמי סיכון מטאבוליים", art: "figure-risk", label: [287, 245, 115, 61], color: "#c5d8ff", size: 16 },
-    { text: "לוחמים ולוחמות", art: "figure-fighters", label: [161, 245, 115, 30], color: "#ffd3bd", size: 17 },
-    { text: "משרתות בהריון", art: "figure-pregnant", label: [37, 245, 115, 30], color: "#fbdcf5", size: 17 },
+    { text: "לוחמים ולוחמות", art: "figure-fighters", at: [316, 142, 78, 76], label: [297, 254, 115, 30], color: "#ffd3bd", size: 17 },
+    { text: "משרתים בעלי גורמי סיכון מטאבוליים", art: "figure-risk", at: [187, 140, 94, 74], label: [167, 239, 115, 61], color: "#c5d8ff", size: 16 },
+    { text: "משרתות בהריון", art: "figure-pregnant", label: [37, 254, 115, 30], color: "#fbdcf5", size: 17 },
   ];
   return (
     <>
@@ -240,12 +244,12 @@ function Knowledge({ next, back }) {
       <Title size={19}>צה״ל אחראי לבריאותם של אוכלוסיות מגוונות:</Title>
       {groups.map((group) => (
         <div key={group.text}>
-          <Art name={group.art} />
+          <Art name={group.art} at={group.at} />
           <Box at={group.label} style={{ background: group.color, borderRadius: 8 }} />
           <Text at={group.label} size={group.size} color="#1c1c1c">{group.text}</Text>
         </div>
       ))}
-      <Title size={19} y={328}>לכן, תזונאי צה&quot;ל נדרשים לידע מקצועי רחב :</Title>
+      <Title size={19} y={328}>לכן, תזונאי צה&quot;ל נדרשים לידע מקצועי רחב:</Title>
       <Hint y={384}>לחצו על האוכל כדי לגלות</Hint>
       {KNOWLEDGE.map((row, index) => {
         const isOpen = opened.includes(index);
@@ -309,10 +313,12 @@ function Duties({ next, back }) {
     <>
       <Box at={[17, 37, 407, 832]} className="panel" />
       <Title size={24}>אוכלוסיות ייחודיות</Title>
-      <Person name="person-haredi" at={[88, 126, 114, 120]} />
-      <Label art="label-narrow" at={[98, 250, 92, 40]}>חרדים</Label>
-      <Art name="people-fighters" />
-      <Label art="label-extra" at={[228, 250, 150, 40]}>לוחמים ולוחמות</Label>
+      <Person name="person-fighter" at={[299, 131, 114, 132]} />
+      <Label art="label-medium" at={[299, 266, 114, 40]}>לוחמות</Label>
+      <Person name="person-vegan" at={[167, 121, 114, 138]} />
+      <Label art="label-narrow" at={[164, 260, 120, 86]}>{"טבעונים/\nצמחונים"}</Label>
+      <Person name="person-celiac" at={[34, 139, 114, 122]} />
+      <Label art="label-medium" at={[34, 264, 114, 40]}>חולי צליאק</Label>
       <Text at={[0, 354, 439, 55]} size={23} color={INK}>לרופא היחידה יש 3 תחומי אחראיות :</Text>
       <Hint y={418}>הפכו את הכרטיסיות כדי לגלות</Hint>
       {DUTIES.map((duty, index) => {
@@ -352,11 +358,11 @@ function Apple({ next, back }) {
           const y = 379 + index * 97;
           return (
             <div key={text} className={index < count ? "slice slice--shown" : "slice"} aria-hidden={index >= count}>
-              <Art name="apple-slice" at={[75, y - 1, 286, 116]} />
-              <Box at={[130, y + 30, 175, 60]} style={{ background: "#fff3e1", borderRadius: 26 }} />
-              <Text at={[134, y + 30, 170, 60]} size={17} color={INK}>{text}</Text>
-              <Box at={[319, y + 47, 30, 30]} style={{ background: "#fffcf6", borderRadius: "50%" }} />
-              <Text at={[319, y + 47, 30, 30]} size={19} color="#ac1d00">{index + 1}</Text>
+              <Art name="apple-slice" at={[39, y - 10, 356, 116]} />
+              <Box at={[134, y + 21, 200, 62]} style={{ background: "#fff3e1", borderRadius: 26 }} />
+              <Text at={[137, y + 21, 194, 62]} size={18} color={INK}>{text}</Text>
+              <Box at={[341, y + 33, 36, 36]} style={{ background: "#fffcf6", borderRadius: "50%" }} />
+              <Text at={[341, y + 33, 36, 36]} size={20} color="#ac1d00">{index + 1}</Text>
             </div>
           );
         })}
