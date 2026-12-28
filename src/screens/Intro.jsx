@@ -393,20 +393,21 @@ function Apple({ next, back }) {
       <BigTitle y={44}>מה מקבל המטופל במרפאת התזונה?</BigTitle>
       <Hint y={112}>לחצו על התפוח לגלות</Hint>
       {/* Every slice and every apple is ready in advance, so a tap shows it at once. */}
+      {count > 0 && <Text at={[16, 340, 407, 30]} size={19} color={INK}>הטיפול כולל:</Text>}
+      {APPLE_SLICES.map((text, index) => {
+        const y = 370 + index * 98;
+        return (
+          <div key={text} className={index < count ? "slice slice--shown" : "slice"} aria-hidden={index >= count}>
+            <Art name="apple-slice" at={[22, y, 394, 126]} stretch />
+            {/* The rounder corner follows the red line of the peel. */}
+            <Box at={[132, y + 33, 230, 72]} style={{ background: "#fff3e1", borderRadius: "20px 20px 20px 50px" }} />
+            <Text at={[138, y + 33, 220, 72]} size={16} color={INK}>{text}</Text>
+            <Box at={[367, y + 46, 36, 36]} keep style={{ background: "#fffcf6", borderRadius: "50%" }} />
+            <Text at={[367, y + 46, 36, 36]} size={20} color="#ac1d00">{index + 1}</Text>
+          </div>
+        );
+      })}
       <Group>
-        {count > 0 && <Text at={[16, 342, 407, 30]} size={19} color={INK}>הטיפול כולל:</Text>}
-        {APPLE_SLICES.map((text, index) => {
-          const y = 379 + index * 97;
-          return (
-            <div key={text} className={index < count ? "slice slice--shown" : "slice"} aria-hidden={index >= count}>
-              <Art name="apple-slice" at={[39, y - 10, 356, 116]} />
-              <Box at={[84, y + 14, 252, 78]} style={{ background: "#fff3e1", borderRadius: 26 }} />
-              <Text at={[88, y + 14, 244, 78]} size={18} color={INK}>{text}</Text>
-              <Box at={[341, y + 33, 36, 36]} style={{ background: "#fffcf6", borderRadius: "50%" }} />
-              <Text at={[341, y + 33, 36, 36]} size={20} color="#ac1d00">{index + 1}</Text>
-            </div>
-          );
-        })}
         <Tap at={boxes[`apple-${count}`]} label="תפוח" disabled={finished} onClick={() => setCount(count + 1)}>
           {count === 0 && <Halo name="apple-0" size={boxes["apple-0"].slice(2)} />}
           {APPLES.map((name, index) => (
