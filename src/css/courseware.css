@@ -79,8 +79,18 @@ h2.text {
     touch-action: manipulation; /* no wait for a double tap */
 }
 
-.tap:disabled {
+.tap:disabled,
+a.tap:not([href]) {
     cursor: default;
+}
+
+a.tap {
+    text-decoration: none;
+}
+
+.soon {
+    display: block;
+    font-size: 0.8em;
 }
 
 .tap:focus-visible {

@@ -48,10 +48,12 @@ export const APPLE_SLICES = [
   "כתובת לשאלות והתייעצות מקצועית של הרופא המטפל",
 ];
 
-// Every document opens in a new tab. `link` is its address.
+// The files are in public/guidelines. A document without a `link` is shown as
+// "coming soon" until it gets one.
+const FOLDER = `${import.meta.env.BASE_URL}guidelines/`;
 export const GUIDELINES = [
-  { title: "הנחיות לטיפול בלוחמות", link: undefined },
-  { title: "הנחיות לאוכלוסיה טבעונית", link: undefined },
-  { title: "הנחיות לטיפול בהפרעות אכילה", link: undefined },
-  { title: "הנחיות לטיפול בחיילים עם צליאק", link: undefined },
+  { title: "הנחיות לטיפול בלוחמות", link: `${FOLDER}fighters-iron.pdf` },
+  { title: "הנחיות לאוכלוסיה טבעונית", link: `${FOLDER}vegan.docx` },
+  { title: "הנחיות לטיפול בהפרעות אכילה" },
+  { title: "הנחיות לטיפול בחיילים עם צליאק" },
 ];

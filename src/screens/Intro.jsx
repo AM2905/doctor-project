@@ -359,9 +359,12 @@ function Guidelines({ next, back }) {
       <Title>קישורים להנחיות</Title>
       <Hint y={124}>לחצו על המלבנים בשביל ללמוד</Hint>
       {GUIDELINES.map((guideline, index) => (
-        <LinkTap key={guideline.title} at={[61, 218 + index * 148, 321, 94]} href={guideline.link} style={{ background: "#6c8dbe", borderRadius: 10 }}>
+        <LinkTap key={guideline.title} at={[61, 218 + index * 148, 321, 94]} href={guideline.link} style={{ background: guideline.link ? "#6c8dbe" : "#a9b8d0", borderRadius: 10 }}>
           <DocumentIcon at={[268, 27, 30, 38]} />
-          <Text as="span" at={[20, 0, 226, 94]} size={20} color="#fff" align="start">{guideline.title}</Text>
+          <Text as="span" at={[20, 0, 226, 94]} size={20} color="#fff" align="start">
+            {guideline.title}
+            {!guideline.link && <small className="soon">יתווסף בקרוב</small>}
+          </Text>
         </LinkTap>
       ))}
       <ArrowButton onClick={back} />
@@ -416,13 +419,8 @@ function ToClinic({ next }) {
   );
 }
 
-// The page with the documents joins the course once all of them have a link.
-const guidelinesReady = GUIDELINES.every((guideline) => guideline.link);
-
 const STEPS = [
-  Hello, Goals, Plasters, Populations, Structure, Knowledge, Coats, Duties,
-  ...(guidelinesReady ? [Guidelines] : []),
-  Apple, ToClinic,
+  Hello, Goals, Plasters, Populations, Structure, Knowledge, Coats, Duties, Guidelines, Apple, ToClinic,
 ];
 
 function Intro() {
