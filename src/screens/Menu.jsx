@@ -27,8 +27,8 @@ function Menu() {
       <Office />
       <Art name="wood" at={[0, 568, 449, 306]} stretch />
       <Art name="wood" at={[-3, 758, 445, 303]} stretch />
-      <Box at={[65, 106, 319, 36]} className="white-card" />
-      <Text at={[65, 106, 318, 36]} size={22} color="#263e53">
+      <Box at={[30, 102, 379, 42]} className="white-card" />
+      <Text at={[30, 102, 379, 42]} size={22} color="#263e53">
         {nextStation ? "- לחצו על האלמנט המהבהב -" : "עברתם על כל הנושאים!"}
       </Text>
       {SHADOWS.map((at) => (
@@ -53,8 +53,8 @@ function Menu() {
       )}
       {!welcomed && (
         <Modal at={[20, 173, 397, 641]} shade="rgb(42 82 119 / 34%)" label="ברוכים הבאים" onClose={welcome}>
-          <Text as="h1" at={[64, 210, 311, 138]} size={24} color="#263e53">ברוכים הבאים למשרד שלכם!</Text>
-          <Text at={[71, 290, 305, 190]} size={23} color="#213d47">
+          <Text as="h1" at={[60, 202, 319, 90]} size={24} color="#263e53">ברוכים הבאים למשרד שלכם!</Text>
+          <Text at={[56, 296, 327, 172]} size={23} color="#213d47">
             במרפאה מחכות לכם מספר תחנות למידה, שבכל אחת מהן נעסוק בהיבט אחר של הטיפול התזונתי.
           </Text>
           <Text at={[71, 470, 305, 88]} size={21} color="#213d47">

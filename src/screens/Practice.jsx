@@ -130,7 +130,7 @@ function Multi({ question, paused, onNext }) {
 
   return (
     <>
-      <Text as="h1" at={[23, 195, 401, 60]} size={23} color={NAVY}>{question.title}</Text>
+      <Text as="h1" at={[14, 140, 411, 114]} size={23} color={NAVY}>{question.title}</Text>
       <Text at={[23, 258, 401, 36]} size={18} color="#6f7780">(ניתן לבחור יותר מתשובה אחת)</Text>
       {question.options.map((option, index) => (
         <Tap
@@ -195,7 +195,7 @@ function Order({ question, paused, onNext }) {
 
   return (
     <div ref={area} className="abs" style={{ width: 439, height: 0, top: 0, left: 0 }}>
-      <Text as="h1" at={[11, 215, 416, 78]} size={23} color={NAVY}>{question.title}</Text>
+      <Text as="h1" at={[11, 176, 416, 116]} size={23} color={NAVY}>{question.title}</Text>
       <Text at={[0, 295, 439, 40]} size={18} color="#6f7780">(גררו את הכרטיסיות למעלה או למטה)</Text>
       {question.options.map((text, item) => {
         const index = order.indexOf(item);
@@ -313,9 +313,9 @@ function Case({ onNext }) {
   return (
     <>
       <Person name="case-patient" />
-      <Text at={[27, 345, 385, 145]} size={23} color={NAVY}>{CASE_STORY[0]}</Text>
-      <Text at={[27, 515, 385, 70]} size={23} color={NAVY}>{CASE_STORY[1]}</Text>
-      <Text at={[20, 598, 399, 90]} size={23} color={NAVY}>
+      <Text at={[18, 338, 403, 178]} size={23} color={NAVY}>{CASE_STORY[0]}</Text>
+      <Text at={[18, 524, 403, 106]} size={23} color={NAVY}>{CASE_STORY[1]}</Text>
+      <Text at={[10, 640, 419, 96]} size={23} color={NAVY}>
         תוכלו ללחוץ על אייקון <span className="inline-avatar keep"><Art name="case-avatar" at={[0, 0, 55, 58]} /></span> בשביל המידע
       </Text>
       <ArrowButton at={[188, 762, 64, 64]} to="left" onClick={onNext} />
@@ -403,15 +403,15 @@ function Practice() {
           <Art name="icon-home-dialog" />
           <Text as="h2" at={[60, 449, 324, 39]} size={21} color={NAVY}>חזרה למסך הבית</Text>
           <Text at={[52, 492, 336, 60]} size={20} color={NAVY}>האם ברצונכם לחזור למסך הבית ולאפס את התקדמות השאלות?</Text>
-          <NavyButton at={[235, 576, 147, 39]} size={20} onClick={() => navigate("/menu")}>כן, למסך הבית</NavyButton>
-          <Tap at={[58, 576, 147, 39]} className="quiet-button" onClick={() => setDialog(null)}>המשך בתרגול</Tap>
+          <NavyButton at={[222, 572, 170, 44]} size={20} onClick={() => navigate("/menu")}>כן, למסך הבית</NavyButton>
+          <Tap at={[46, 572, 164, 44]} className="quiet-button" onClick={() => setDialog(null)}>המשך בתרגול</Tap>
         </Modal>
       )}
       {dialog === "case" && (
         <Modal at={[38, 203, 370, 598]} shade="rgb(42 82 119 / 55%)" label="המידע על המטופל" onClose={() => setDialog(null)}>
           <Art name="case-avatar" />
-          <Text at={[66, 370, 314, 190]} size={23} color={NAVY}>{CASE_STORY[0]}</Text>
-          <Text at={[70, 590, 308, 100]} size={23} color={NAVY}>{CASE_STORY[1]}</Text>
+          <Text at={[50, 352, 346, 240]} size={23} color={NAVY}>{CASE_STORY[0]}</Text>
+          <Text at={[50, 606, 346, 140]} size={23} color={NAVY}>{CASE_STORY[1]}</Text>
           <CloseButton at={[52, 216, 36, 35]} onClick={() => setDialog(null)} />
         </Modal>
       )}

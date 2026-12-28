@@ -10,6 +10,7 @@
     --color-white: #fbfcff;
     --color-hint: #00c0ca;
     --color-teal: #58b8b3;
+    --text: 1.2; /* makes all the text larger than in Figma */
     --font-main: "Yarden AlefAlefAlef", Rubik, Arial, sans-serif;
 }
 

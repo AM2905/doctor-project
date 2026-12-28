@@ -19,7 +19,7 @@
 /* A kept box has its own measurements, so everything inside is unscaled. */
 .keep > * {
     --k: 1;
-    --f: 1;
+    --f: var(--text);
     --g: 1;
 }
 
@@ -108,7 +108,7 @@ a.tap {
     border-radius: 37px;
     background: #e9f2fd;
     color: var(--color-navy);
-    font-size: 31px;
+    font-size: calc(var(--text) * 31px);
     box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
 }
 
@@ -293,7 +293,7 @@ a.tap {
     padding-inline: 34px 12px;
     text-align: start;
     color: #724b21;
-    font-size: 16px;
+    font-size: calc(var(--text) * 16px);
     line-height: 1.75;
     display: flex;
     flex-direction: column;
@@ -307,7 +307,7 @@ a.tap {
     background: rgb(42 82 119 / 76%);
     transition: background 0.3s;
     color: #fdfdfe;
-    font-size: 19px;
+    font-size: calc(var(--text) * 19px);
     line-height: 1.05;
 }
 
@@ -356,7 +356,7 @@ a.tap {
 }
 
 .note {
-    font-size: 21px;
+    font-size: calc(var(--text) * 21px);
     line-height: 1.15;
 }
 
@@ -370,7 +370,7 @@ a.tap {
     border-radius: 64px;
     background: #fff;
     color: #000;
-    font-size: 13px;
+    font-size: calc(var(--text) * 13px);
     line-height: 1.05;
 }
 
@@ -387,10 +387,10 @@ a.tap {
     align-items: center;
     justify-content: center;
     min-width: 69px;
-    height: 17px;
+    height: 21px;
     padding: 0 9px;
     border-radius: 64px;
-    font-size: 13px;
+    font-size: calc(var(--text) * 13px);
     color: #000;
 }
 
@@ -470,7 +470,7 @@ a.tap {
     display: grid;
     place-items: center;
     background: #aedad8;
-    font-size: 21px;
+    font-size: calc(var(--text) * 21px);
 }
 
 .option--wrong .option__number {
@@ -501,18 +501,18 @@ a.tap {
     border-radius: 25px;
     background: var(--color-teal);
     color: #fff;
-    font-size: 24px;
+    font-size: calc(var(--text) * 24px);
 }
 
 .feedback {
-    font-size: 18px;
+    font-size: calc(var(--text) * 18px);
 }
 
 /* ---------- Introduction ---------- */
 .goal-title {
     display: block;
-    margin-bottom: 10px;
-    font-size: 20px;
+    margin-bottom: 4px;
+    font-size: calc(var(--text) * 20px);
     font-weight: normal;
 }
 
@@ -520,7 +520,7 @@ a.tap {
     border-radius: 16px;
     background: var(--color-navy);
     color: #fff;
-    font-size: 28px;
+    font-size: calc(var(--text) * 28px);
 }
 
 .bubble--plain::after {
@@ -529,7 +529,7 @@ a.tap {
 
 
 .sub {
-    font-size: 21px;
+    font-size: calc(var(--text) * 21px);
 }
 
 .note-box {
@@ -555,7 +555,7 @@ a.tap {
     place-items: center;
     border-radius: 50%;
     color: #f8f9fb;
-    font-size: 59px;
+    font-size: calc(var(--text) * 59px);
 }
 
 .big-number--current {
@@ -583,7 +583,7 @@ a.tap {
     margin: 0 8px 14px;
     padding-bottom: 8px;
     border-bottom: 2px solid;
-    font-size: 28px;
+    font-size: calc(var(--text) * 28px);
     font-weight: normal;
 }
 
@@ -592,13 +592,13 @@ a.tap {
     align-items: center;
     gap: 10px;
     padding-inline-start: 8px;
-    font-size: 21px;
+    font-size: calc(var(--text) * 21px);
     font-weight: normal;
 }
 
 .flag-card p {
     padding-inline-start: 50px;
-    font-size: 14px;
+    font-size: calc(var(--text) * 14px);
     text-align: start;
 }
 
@@ -619,7 +619,7 @@ a.tap {
     padding: 4px 16px;
     border-radius: 16px;
     color: #22501c;
-    font-size: 14px;
+    font-size: calc(var(--text) * 14px);
 }
 
 .flag-buttons {
@@ -633,13 +633,13 @@ a.tap {
 
 /* ---------- Contacts ---------- */
 .contact-list {
-    top: 362px;
+    top: 350px;
     left: calc(var(--k) * 15px);
     width: calc(var(--k) * 408px);
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    padding: 12px 15px 18px;
+    gap: 7px;
+    padding: 8px 15px 12px;
     border-radius: 16px;
     background: rgb(249 182 108 / 46%);
     text-align: center;
@@ -648,7 +648,7 @@ a.tap {
 .contact-list p {
     padding-bottom: 6px;
     color: var(--color-ink);
-    font-size: 22px;
+    font-size: calc(var(--text) * 22px);
 }
 
 .contact {
@@ -680,7 +680,7 @@ a.tap {
 .contact__title {
     padding-inline-start: 14px;
     color: #000;
-    font-size: 22px;
+    font-size: calc(var(--text) * 20px);
 }
 
 .contact__number {
@@ -694,7 +694,7 @@ a.tap {
     width: 56px;
     height: 28px;
     border-radius: 0 8px 8px 0;
-    font-size: 24px;
+    font-size: calc(var(--text) * 24px);
 }
 
 .contact__text {
@@ -703,22 +703,23 @@ a.tap {
     padding: 9px 12px;
     border-radius: 8px;
     color: #000;
-    font-size: 16px;
+    font-size: calc(var(--text) * 16px);
     text-align: start;
 }
 
 .contact__text strong {
     display: block;
-    font-size: 19px;
+    font-size: calc(var(--text) * 19px);
     font-weight: normal;
 }
 
 .pill-title {
     display: grid;
     place-items: center;
+    text-align: center;
     border-radius: 17px;
     background: #fff;
-    font-size: 22px;
+    font-size: calc(var(--text) * 22px);
 }
 
 .cream {
@@ -748,7 +749,7 @@ a.tap {
     flex: none;
     width: 44px;
     padding-top: 6px;
-    font-size: 18px;
+    font-size: calc(var(--text) * 18px);
 }
 
 .chips > div {
@@ -770,7 +771,7 @@ a.tap {
 
 .results > p {
     padding: 2px 10px 8px;
-    font-size: 18px;
+    font-size: calc(var(--text) * 18px);
 }
 
 .results article {
@@ -786,7 +787,7 @@ a.tap {
 
 .results h2 {
     margin-bottom: 6px;
-    font-size: 22px;
+    font-size: calc(var(--text) * 22px);
     font-weight: normal;
 }
 
@@ -798,7 +799,7 @@ a.tap {
 .results__empty {
     padding-top: 60px;
     color: #5c5c5c;
-    font-size: 20px;
+    font-size: calc(var(--text) * 20px);
     text-align: center;
 }
 
@@ -829,7 +830,7 @@ a.tap {
     border-radius: 21px;
     background: var(--color-white);
     color: #000;
-    font-size: 21px;
+    font-size: calc(var(--text) * 21px);
 }
 
 .commands span {
@@ -860,14 +861,14 @@ a.tap {
     border-radius: 17px;
     background: #fbe7e5;
     color: #772a2a;
-    font-size: 18px;
+    font-size: calc(var(--text) * 18px);
 }
 
 .quiet-button {
     border-radius: 10px;
     background: #f0f5f9;
     color: var(--color-navy);
-    font-size: 20px;
+    font-size: calc(var(--text) * 20px);
 }
 
 .inline-avatar {
@@ -943,11 +944,11 @@ a.tap {
     left: calc(var(--k) * 16px);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    gap: 8px 12px;
     width: calc(var(--k) * 407px);
 }
 
 .picks .chip {
-    height: 40px;
+    height: 48px;
     padding: 0 8px;
 }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Art, Box, Check, Group, Halo, NavyButton, Tap, Text, Wood } from "../components/basics";
 import TopBar from "../components/TopBar";
+import boxes from "../data/artBoxes.json";
 import { AREAS, CLINICS, COMMANDS, CONTACTS, FIELDS, FIELD_COLORS } from "../data/contacts";
 import { motionTime } from "../motion";
 import { getPhoneVideo } from "../preload";
@@ -45,8 +46,8 @@ function Ringing({ onAnswer }) {
 
   return (
     <>
-      <Box at={[63, 116, 319, 36]} className="white-card" />
-      <Text at={[63, 116, 318, 36]} size={22} color="#263e53">- תענו לטלפון -</Text>
+      <Box at={[40, 112, 359, 44]} className="white-card" />
+      <Text at={[40, 112, 359, 44]} size={22} color="#263e53">- תענו לטלפון -</Text>
       <Tap at={[84, 320, 272, 286]} keep label="מענה לטלפון" className="ring" onClick={answer}>
         <Art name="phone-top" at={[0, 0, 272, 286]} />
         <Halo name="phone-top" size={[272, 286]} />
@@ -55,12 +56,24 @@ function Ringing({ onAnswer }) {
   );
 }
 
+// The words are part of the picture, so larger words are written over them.
+function Handset({ up = 0, className = "" }) {
+  const [x, y, width, height] = boxes.handset;
+  return (
+    <Box at={[x, y - up, width, height]} keep className={className}>
+      <Art name="handset" at={[0, 0, width, height]} className="soft-edges" />
+      <Box at={[116 - x, 202 - y, 304, 74]} style={{ background: "#fff", borderRadius: 13 }} />
+      <Text at={[118 - x, 202 - y, 300, 74]} size={18} color="#000">{"שלום, הגעתם למערך התזונה!\nלמי תרצו לפנות?"}</Text>
+    </Box>
+  );
+}
+
 function Answered({ onNext }) {
   return (
     <>
       <Group>
         <Art name="phone-base" className="soft-edges" />
-        <Art name="handset" className="soft-edges fade-in" />
+        <Handset className="fade-in" />
       </Group>
       <NavyButton onClick={onNext}>המשך</NavyButton>
     </>
@@ -78,7 +91,7 @@ function ContactList({ seen, setSeen, onNext }) {
 
   return (
     <>
-      <Art name="handset" move={[0, -82]} className="soft-edges" />
+      <Handset up={82} />
       <div className="abs contact-list">
         <p>לחצו על איש הקשר כדי ללמוד</p>
         {CONTACTS.map((contact, index) => (
@@ -137,8 +150,8 @@ function ClinicFinder({ onNext }) {
   const results = CLINICS.filter((clinic) => clinic.area === area && clinic.fields.includes(field));
   return (
     <>
-      <Box at={[119, 97, 206, 34]} className="pill-title">תזונאים במרפאות</Box>
-      <Text at={[-1, 128, 439, 33]} size={18} color="#5c5c5c">בחרו אזור ותחום כדי למצוא מרפאה</Text>
+      <Box at={[94, 96, 256, 38]} className="pill-title">תזונאים במרפאות</Box>
+      <Text at={[-1, 132, 439, 28]} size={18} color="#5c5c5c">בחרו אזור ותחום כדי למצוא מרפאה</Text>
       <Box at={[9, 159, 422, 152]} className="cream finder">
         <Chips label="אזור" options={AREAS} value={area} onChange={setArea} />
         <hr />
@@ -168,7 +181,7 @@ function ClinicFinder({ onNext }) {
 function CommandList({ onNext }) {
   return (
     <>
-      <Box at={[80, 103, 278, 34]} className="pill-title">תזונאים בפיקודים ובזרועות</Box>
+      <Box at={[36, 100, 367, 42]} className="pill-title">תזונאים בפיקודים ובזרועות</Box>
       <ul className="abs commands">
         {COMMANDS.map((name) => (
           <li key={name} className="rise">

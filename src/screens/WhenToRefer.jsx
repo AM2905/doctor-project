@@ -54,7 +54,7 @@ function Carousel({ index, go }) {
         return (
           <div key={topic.title} className="abs swipe__card" style={cardStyle(i - position)} aria-hidden={i !== index}>
             <Box at={[33, 172, 375, 641]} className="panel" style={{ background: "rgb(255 255 255 / 92%)" }} />
-            <Text as="h1" at={[32, 183, 382, 67]} size={37} color="#2a5277">{topic.title}</Text>
+            <Text as="h1" at={[32, 183, 382, 67]} size={34} color="#2a5277">{topic.title}</Text>
             <Art name="underline" stretch />
             <Art name={`topic-${i + 1}`} />
             <Box at={[84, 568, 275, 2]} style={{ background: "#d4dce4" }} />
@@ -102,8 +102,8 @@ function WhenToRefer() {
       {started ? (
         <div className="fade-in">
           <Box at={[0, 31, 439, 988]} style={{ background: "rgb(42 82 119 / 81%)" }} />
-          <Text at={[3, 102, 436, 36]} size={28} color="#f1f3f6">תחומי טיפול עיקריים</Text>
-          <Text at={[4, 134, 436, 24]} size={18} color="#f1f3f6">החליקו על המסך כדי ללמוד</Text>
+          <Text at={[3, 92, 436, 42]} size={28} color="#f1f3f6">תחומי טיפול עיקריים</Text>
+          <Text at={[4, 134, 436, 30]} size={18} color="#f1f3f6">החליקו על המסך כדי ללמוד</Text>
           <Carousel index={index} go={go} />
           {index === LAST && <NavyButton onClick={finish}>המשך</NavyButton>}
         </div>
@@ -114,7 +114,7 @@ function WhenToRefer() {
           <Text at={[71, 660, 305, 145]} size={23} color="#213d47">
             ההחלטה על ההפניה נעשית בהתאם לממצאים ותלונות המטופל, וניתנת על פי קריטריונים קליניים מוגדרים
           </Text>
-          <NavyButton at={[60, 821, 320, 57]} onClick={() => setStarted(true)}>תחומי הטיפול העיקריים</NavyButton>
+          <NavyButton at={[35, 821, 370, 60]} onClick={() => setStarted(true)}>תחומי הטיפול העיקריים</NavyButton>
         </>
       )}
       <TopBar
