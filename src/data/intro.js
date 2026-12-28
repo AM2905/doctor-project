@@ -47,3 +47,11 @@ export const APPLE_SLICES = [
   "מעקב קבוע ורציף ומסגרת תומכת",
   "כתובת לשאלות והתייעצות מקצועית של הרופא המטפל",
 ];
+
+// Every document opens in a new tab. `link` is its address.
+export const GUIDELINES = [
+  { title: "הנחיות לטיפול בלוחמות", link: undefined },
+  { title: "הנחיות לאוכלוסיה טבעונית", link: undefined },
+  { title: "הנחיות לטיפול בהפרעות אכילה", link: undefined },
+  { title: "הנחיות לטיפול בחיילים עם צליאק", link: undefined },
+];

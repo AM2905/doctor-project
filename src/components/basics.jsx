@@ -97,6 +97,15 @@ export function Tap({ at, label, onClick, disabled, rotate, keep, className = ""
   );
 }
 
+// Like Tap, but opens an address in a new tab.
+export function LinkTap({ at, href, style, children }) {
+  return (
+    <a className="abs tap" href={href} target="_blank" rel="noreferrer" style={{ ...place(at), ...style }}>
+      {children}
+    </a>
+  );
+}
+
 export function Check({ at }) {
   return <Art name="icon-check" at={at} className="check" />;
 }

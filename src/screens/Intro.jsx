@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import {
-  ArrowButton, Art, Box, Bulb, Check, CloseButton, Corridor, Group, Halo, Modal, NavyButton, Tap, Text,
+  ArrowButton, Art, Box, Bulb, Check, CloseButton, Corridor, Group, Halo, LinkTap, Modal, NavyButton, Tap, Text,
 } from "../components/basics";
 import {
-  APPLE_SLICES, COATS, DUTIES, GOALS, KNOWLEDGE, PLASTERS, POPULATIONS,
+  APPLE_SLICES, COATS, DUTIES, GOALS, GUIDELINES, KNOWLEDGE, PLASTERS, POPULATIONS,
 } from "../data/intro";
 import boxes from "../data/artBoxes.json";
 import DoorPair from "../components/DoorPair";
@@ -341,6 +341,35 @@ function Duties({ next, back }) {
   );
 }
 
+function DocumentIcon({ at }) {
+  return (
+    <Box at={at} keep>
+      <svg viewBox="0 0 30 38" width="100%" height="100%" aria-hidden="true">
+        <path fill="#fff" d="M5 0h14v9a3 3 0 0 0 3 3h8v21a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Zm17 0 8 9h-8Z" />
+        <path stroke="#6c8dbe" strokeWidth="3" strokeLinecap="round" d="M9.5 21h11M9.5 28.5h11" />
+      </svg>
+    </Box>
+  );
+}
+
+function Guidelines({ next, back }) {
+  return (
+    <>
+      <Box at={[17, 37, 407, 832]} className="panel" />
+      <Title>קישורים להנחיות</Title>
+      <Hint y={124}>לחצו על המלבנים בשביל ללמוד</Hint>
+      {GUIDELINES.map((guideline, index) => (
+        <LinkTap key={guideline.title} at={[61, 218 + index * 148, 321, 94]} href={guideline.link} style={{ background: "#6c8dbe", borderRadius: 10 }}>
+          <DocumentIcon at={[268, 27, 30, 38]} />
+          <Text as="span" at={[20, 0, 226, 94]} size={20} color="#fff" align="start">{guideline.title}</Text>
+        </LinkTap>
+      ))}
+      <ArrowButton onClick={back} />
+      <NavyButton onClick={next}>המשך</NavyButton>
+    </>
+  );
+}
+
 const APPLES = [0, 1, 2, 3, 4, 5].map((number) => `apple-${number}`);
 
 function Apple({ next, back }) {
@@ -387,7 +416,14 @@ function ToClinic({ next }) {
   );
 }
 
-const STEPS = [Hello, Goals, Plasters, Populations, Structure, Knowledge, Coats, Duties, Apple, ToClinic];
+// The page with the documents joins the course once all of them have a link.
+const guidelinesReady = GUIDELINES.every((guideline) => guideline.link);
+
+const STEPS = [
+  Hello, Goals, Plasters, Populations, Structure, Knowledge, Coats, Duties,
+  ...(guidelinesReady ? [Guidelines] : []),
+  Apple, ToClinic,
+];
 
 function Intro() {
   const { step } = useParams();
