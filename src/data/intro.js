@@ -47,3 +47,13 @@ export const APPLE_SLICES = [
   "מעקב קבוע ורציף ומסגרת תומכת",
   "כתובת לשאלות והתייעצות מקצועית של הרופא המטפל",
 ];
+
+// The files are in public/guidelines. A document without a `link` is shown as
+// "coming soon" until it gets one.
+const FOLDER = `${import.meta.env.BASE_URL}guidelines/`;
+export const GUIDELINES = [
+  { title: "הנחיות לטיפול בלוחמות", link: `${FOLDER}fighters-iron.pdf` },
+  { title: "הנחיות לאוכלוסיה טבעונית", link: `${FOLDER}vegan.docx` },
+  { title: "הנחיות לטיפול בהפרעות אכילה" },
+  { title: "הנחיות לטיפול בחיילים עם צליאק" },
+];
