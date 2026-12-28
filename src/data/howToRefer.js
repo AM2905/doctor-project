@@ -39,7 +39,7 @@ export const APPS = [
     title: "בדיקות מעבדה לפני התור",
     color: "#ffb8b8",
     border: "#ff5454",
-    icon: { name: "app-lab", at: [54, 436, 83, 77], label: [34, 513, 115, 40], check: [116, 432, 34, 36] },
+    icon: { name: "app-lab", at: [54, 436, 83, 77], label: [28, 513, 127, 46], check: [116, 432, 34, 36] },
   },
 ];
 

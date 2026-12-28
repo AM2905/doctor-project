@@ -27,8 +27,8 @@ function StickyNote({ number }) {
   return (
     <>
       <Art name={`note-${number}`} move={[-40, -305]} />
-      <Text as="span" at={[24, 66, 312, 70]} size={25} color={note.color} rotate={note.rotate}>{note.title}</Text>
-      <Text as="span" at={[26, 142, 308, 140]} size={21} color={note.color} rotate={note.rotate}>{note.text}</Text>
+      <Text as="span" at={[24, 44, 312, 84]} size={25} color={note.color} rotate={note.rotate}>{note.title}</Text>
+      <Text as="span" at={[22, 126, 316, 196]} size={21} color={note.color} rotate={note.rotate}>{note.text}</Text>
     </>
   );
 }
@@ -61,9 +61,9 @@ function NoteStack({ onFinish }) {
 
   return (
     <>
-      <Text as="h1" at={[-1, 200, 439, 38]} size={28} color="#562e21">דגשים קליניים</Text>
-      <Box at={[89, 240, 262, 20]} className="white-card" style={{ borderRadius: 4 }} />
-      <Text at={[26, 231, 387, 38]} size={20} color="#562e21">לחצו על הפתקים בשביל ללמוד</Text>
+      <Text as="h1" at={[-1, 192, 439, 38]} size={28} color="#562e21">דגשים קליניים</Text>
+      <Box at={[62, 240, 315, 27]} className="white-card" style={{ borderRadius: 4 }} />
+      <Text at={[26, 234, 387, 38]} size={20} color="#562e21">לחצו על הפתקים בשביל ללמוד</Text>
       <Group grow center={300}>
         {NOTES.map((item, index) => index + 1 > page && <Art key={item.title} name={`note-${index + 1}`} />).reverse()}
         <Tap key={page} at={[40, 305, 360, 375]} label={isLast ? undefined : "לפתק הבא"} disabled={isLast} className={returned ? "note-return" : ""} style={sideOf(page)} onClick={next}>
@@ -136,8 +136,8 @@ function FlagBoard({ onFinish }) {
 
   return (
     <>
-      <Text as="h1" at={[3, 94, 439, 38]} size={31} color="#562e21">מצבים שדורשים בירור רפואי</Text>
-      <Text at={[26, 123, 387, 38]} size={20} color="#562e21">לחצו על הפתקים בשביל ללמוד</Text>
+      <Text as="h1" at={[0, 91, 439, 42]} size={29} color="#562e21">מצבים שדורשים בירור רפואי</Text>
+      <Text at={[26, 131, 387, 30]} size={20} color="#562e21">לחצו על הפתקים בשביל ללמוד</Text>
       {FLAGS.map((flag, index) => {
         const at = boxes[`flag-${index + 1}`];
         const [x, y, w, h] = flag.label;
@@ -145,7 +145,7 @@ function FlagBoard({ onFinish }) {
           <Tap key={flag.title} at={at} keep label={flag.title} onClick={() => show(index)}>
             {index === 0 && !seen.length && <Halo name="flag-1" size={at.slice(2)} />}
             <Art name={`flag-${index + 1}`} at={[0, 0, at[2], at[3]]} />
-            <Text as="span" at={[x - at[0], y - at[1], w, h]} size={21} color={flag.theme.ink} rotate={flag.rotate} style={{ lineHeight: 1.12 }}>{flag.title}</Text>
+            <Text as="span" at={[x - at[0] - 24, y - at[1] - 12, w + 48, h + 24]} size={21} color={flag.theme.ink} rotate={flag.rotate} style={{ lineHeight: 1.12 }}>{flag.title}</Text>
             {seen.includes(index) && <Check at={[flag.check[0] - at[0], flag.check[1] - at[1], 34, 36]} />}
           </Tap>
         );
@@ -174,13 +174,13 @@ function RedFlags() {
       {part === "notes" ? <NoteStack onFinish={() => setPart("board")} /> : <FlagBoard onFinish={finish} />}
       {showIntro && (
         <Modal at={[22, 149, 397, 670]} label="לפני שמתחילים" onClose={() => setShowIntro(false)}>
-          <Person name="doctor-idea" move={[0, -23]} />
-          <Text at={[66, 430, 311, 92]} size={24} color="#263e53">הפניה לתזונאית אינה מחליפה בירור רפואי, כאשר קיימים סימני אזהרה.</Text>
-          <Box at={[46, 532, 354, 185]} className="note-box" />
-          <Text at={[62, 532, 322, 185]} size={21} color="#213d47">
+          <Person name="doctor-idea" at={[152, 160, 140, 198]} />
+          <Text at={[42, 360, 357, 106]} size={24} color="#263e53">הפניה לתזונאית אינה מחליפה בירור רפואי, כאשר קיימים סימני אזהרה.</Text>
+          <Box at={[38, 470, 365, 262]} className="note-box" />
+          <Text at={[48, 472, 345, 258]} size={21} color="#213d47">
             במפגש עם מטופל הסובל מבעיה תזונתית, חשוב לזהות תחילה את מקורה באמצעות אנמנזה תזונתית והערכה ראשונית. לצד זאת, יש לזהות סימני אזהרה העלולים להעיד על מצב רפואי המחייב בירור או התערבות דחופה.
           </Text>
-          <NavyButton at={[119, 732, 214, 57]} onClick={() => setShowIntro(false)}>סבבה הבנתי!</NavyButton>
+          <NavyButton at={[114, 746, 214, 57]} onClick={() => setShowIntro(false)}>סבבה הבנתי!</NavyButton>
         </Modal>
       )}
       <TopBar onHome={() => navigate("/menu")} onBack={part === "board" ? () => setPart("notes") : undefined} />

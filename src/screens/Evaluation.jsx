@@ -18,9 +18,9 @@ function Questions({ list, top, gap }) {
     const y = top + index * gap;
     return (
       <div key={question}>
-        <Box at={[354, y + 14, 25, 26]} keep style={{ border: `3px solid ${NAVY}` }} />
-        <Text at={[57, y, 280, 56]} size={17} color={NAVY} align="start">{question}</Text>
-        {index < list.length - 1 && <Box at={[112, y + gap - 9, 215, 1]} style={{ background: "#c0c0c0" }} />}
+        <Box at={[354, y + gap / 2 - 16, 25, 26]} keep style={{ border: `3px solid ${NAVY}` }} />
+        <Text at={[46, y, 296, gap - 5]} size={17} color={NAVY} align="start" style={{ lineHeight: 1.12 }}>{question}</Text>
+        {index < list.length - 1 && <Box at={[112, y + gap - 3, 215, 1]} style={{ background: "#c0c0c0" }} />}
       </div>
     );
   });
@@ -42,8 +42,8 @@ function PageText({ page, active, tipSeen, onTopic, onTip }) {
   if (page === 0) {
     return (
       <>
-        <Text as="h1" at={[88, 293, 271, 63]} size={24} color={NAVY}>הערכה ראשונית ואמנמנזה תזונתית</Text>
-        <Text at={[50, 380, 344, 265]} size={20} color={NAVY}>
+        <Text as="h1" at={[60, 280, 320, 74]} size={24} color={NAVY}>הערכה ראשונית ואמנמנזה תזונתית</Text>
+        <Text at={[44, 360, 356, 320]} size={20} color={NAVY}>
           {"במפגש הרפואי ניתן לשאול מספר שאלות פתוחות ולא שיפוטיות כדי לקבל תמונה ראשונית של דפוסי האכילה, השתייה והשינויים שחלו לאחרונה,\nאין צורך לבצע תשאול מלא בכל מפגש\n\nיש להתאים את השאלות לתלונה ולמצב הרפואי"}
         </Text>
       </>
@@ -52,11 +52,11 @@ function PageText({ page, active, tipSeen, onTopic, onTip }) {
   if (page === 1) {
     return (
       <>
-        <Text as="h1" at={[88, 285, 271, 63]} size={24} color={NAVY}>
+        <Text as="h1" at={[88, 278, 271, 72]} size={24} color={NAVY}>
           {"שאלות בסיסיות -\n"}<small className="sub">לכל מטופל</small>
         </Text>
         <Art name="underline-short" stretch />
-        <Questions list={BASIC_QUESTIONS} top={366} gap={71} />
+        <Questions list={BASIC_QUESTIONS} top={368} gap={76} />
       </>
     );
   }
@@ -64,7 +64,7 @@ function PageText({ page, active, tipSeen, onTopic, onTip }) {
     return (
       <>
         <Text as="h1" at={[87, 300, 271, 46]} size={24} color={NAVY}>שאלות ממוקדות</Text>
-        <Text at={[57, 344, 331, 34]} size={18} color="#363636">לחצו על הנושאים בשביל ללמוד</Text>
+        <Text at={[57, 346, 331, 34]} size={18} color="#363636">לחצו על הנושאים בשביל ללמוד</Text>
         {FOCUSED.map((item, index) => (
           <TopicButton key={item.title} topic={item} y={298} disabled={!onTopic} onClick={() => onTopic(index)} />
         ))}
@@ -73,11 +73,11 @@ function PageText({ page, active, tipSeen, onTopic, onTip }) {
   }
   return (
     <>
-      <Text as="h1" at={[87, 290, 271, 63]} size={24} color={NAVY}>
+      <Text as="h1" at={[60, 282, 324, 72]} size={24} color={NAVY}>
         {"שאלות ממוקדות -\n"}<small className="sub">{topic.title}</small>
       </Text>
       <Art name="underline-short" at={[138, 356, 170, 10]} stretch />
-      <Questions list={topic.questions} top={393} gap={73} />
+      <Questions list={topic.questions} top={376} gap={topic.hasTip ? 72 : 92} />
       {topic.hasTip && (
         <Tap at={[195, 672, 62, 62]} keep label="מידע נוסף" disabled={!onTip} onClick={onTip}>
           {!tipSeen && <Halo name="icon-bulb" size={[62, 62]} />}
@@ -188,8 +188,8 @@ function Evaluation() {
       {showTip && (
         <Modal at={[22, 134, 397, 714]} label="לזכור" onClose={() => setShowTip(false)}>
           <Bulb at={[190, 150, 62, 62]} />
-          <Person name="doctor-idea" move={[-3, 35]} />
-          <Text at={[66, 478, 311, 80]} size={24} color="#263e53">שאלות פתוחות ולא שיפוטיות מעודדות תשובות כנות.</Text>
+          <Person name="doctor-idea" move={[-3, 13]} />
+          <Text at={[40, 458, 360, 108]} size={24} color="#263e53">שאלות פתוחות ולא שיפוטיות מעודדות תשובות כנות.</Text>
           <Box at={[46, 571, 354, 135]} className="note-box" />
           <Text at={[60, 571, 326, 135]} size={21} color="#213d47">
             בחשד להפרעת אכילה, מציעים שקילה, בוחנים את התגובה ולא מתעקשים במקרה של סירוב, <span style={{ color: "#2cabd7" }}>ולא מעירים</span> על המשקל עצמו.

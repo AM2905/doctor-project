@@ -88,7 +88,7 @@ function Goals({ next }) {
         return (
           <div key={goal.title}>
             <Art name={goal.art} at={goal.at} stretch />
-            <Text at={[x + 28, y + 14, w - 56, h - 28]} size={18} color={INK}>
+            <Text at={[x + 18, y + 10, w - 36, h - 20]} size={16} color={INK}>
               <strong className="goal-title">{goal.title}</strong>
               {goal.text}
             </Text>
@@ -110,8 +110,8 @@ function Plasters({ next, back }) {
         תזונה משפיעה על הבריאות, על התפקוד ועל הכשירות של המשרתים
       </Text>
       <Box at={[31, 194, 390, 611]} className="panel" />
-      <Box at={[46, 207, 361, 47]} className="strip" />
-      <Text as="h1" at={[37, 204, 377, 53]} size={20} color={INK}>במרפאה פוגשים לעיתים קרובות בעיות כמו:</Text>
+      <Box at={[40, 200, 372, 62]} className="strip" />
+      <Text as="h1" at={[44, 200, 364, 62]} size={20} color={INK}>במרפאה פוגשים לעיתים קרובות בעיות כמו:</Text>
       <Hint y={263}>לחצו על הפלסטרים כדי לגלות</Hint>
       {PLASTERS.map((item, index) =>
         opened.includes(index) ? (
@@ -133,8 +133,8 @@ function Plasters({ next, back }) {
         )
       )}
       <Text at={[53, 769, 347, 36]} size={18} color={INK}>מצבים אלה עשויים לנבוע מתזונה לקויה</Text>
-      <Box at={[22, 817, 356, 75]} className="white-card" />
-      <Text at={[30, 817, 339, 75]} size={18} color={INK}>
+      <Box at={[14, 812, 368, 88]} className="white-card" />
+      <Text at={[18, 812, 360, 88]} size={18} color={INK}>
         זיהוי מוקדם של בעיה תזונתית והפניה בזמן לתזונאי/ת יכולים לקדם את הטיפול ולמנוע החמרה.
       </Text>
       <Bulb at={[384, 830, 46, 46]} />
@@ -174,13 +174,22 @@ function Populations({ next, back }) {
           <Art name="well" />
           <Text at={[65, 439, 311, 138]} size={24} color={INK}>&quot;לרפא מחלה זה כמו לחכות לצמא לפני שחופרים באר&quot;</Text>
           <Text at={[112, 546, 218, 47]} size={21} color="#213d47">לי שיזן, המאה ה-16</Text>
-          <Box at={[44, 609, 354, 127]} style={{ background: "#ecf1ff", borderRadius: 18 }} />
-          <Text at={[71, 626, 305, 94]} size={21} color="#213d47">
+          <Box at={[44, 604, 354, 152]} style={{ background: "#ecf1ff", borderRadius: 18 }} />
+          <Text at={[54, 606, 334, 148]} size={21} color="#213d47">
             רפואה טובה אינה מסתכמת בטיפול בבעיה לאחר שהופיעה. זיהוי מוקדם ומניעה הם חלק <b>בלתי נפרד</b> מהתהליך.
           </Text>
           <CloseButton at={[37, 164, 44, 44]} onClick={() => setShowing(false)} />
         </Modal>
       )}
+    </>
+  );
+}
+
+function BigTitle({ y, children }) {
+  return (
+    <>
+      <Box at={[27, y, 386, 66]} className="strip" />
+      <Text as="h1" at={[34, y, 372, 66]} size={19} color={INK}>{children}</Text>
     </>
   );
 }
@@ -192,39 +201,39 @@ function Structure({ next, back }) {
     <>
       <Art name="title-brush" stretch />
       <Text as="h1" at={[60, 53, 324, 53]} size={30} color="#2a5277">מערך התזונה בצה״ל</Text>
-      <Box at={[16, 142, 407, 733]} className="panel" />
-      <Box at={[34, 159, 376, 153]} className="strip" />
-      <Text at={[33, 170, 370, 126]} size={18} color="#0d0d0d">
+      <Box at={[16, 136, 407, 758]} className="panel" />
+      <Box at={[28, 148, 383, 190]} className="strip" />
+      <Text at={[33, 148, 373, 190]} size={18} color="#0d0d0d">
         {"מערך התזונה בצה\"ל פועל תחת ענף בריאות הצבא (ברה״צ) , במפקדת קצין הרפואה הראשי.\n\nהמערך מעניק "}
         <b>שירותי תזונה קליניים ומשלב טיפול תזונתי פרטני במרפאות, לצד ליווי מקצועי</b> בפיקודים ובזרועות
       </Text>
-      <Hint y={311}>לחצו בשביל לגלות את מבנה המערך</Hint>
-      {level >= 1 && <Box at={[222, 425, 5, level >= 2 ? 116 : 40]} style={line} />}
+      <Hint y={338}>לחצו בשביל לגלות את מבנה המערך</Hint>
+      {level >= 1 && <Box at={[222, 440, 5, level >= 2 ? 132 : 40]} style={line} />}
       {level >= 2 && (
         <>
-          <Box at={[110, 536, 230, 5]} style={line} />
-          <Box at={[110, 536, 5, 40]} style={line} />
-          <Box at={[335, 536, 5, 40]} style={line} />
-          <Box at={[227, 562, 183, 127]} style={{ background: "#e9f2fb", borderRadius: 16 }} />
-          <Art name="icon-hospital" move={[-9, -6]} />
-          <Text at={[227, 630, 183, 54]} size={16} color="#000">{"טיפול פרטני במרפאות\n(גסטרו, בריאטריה, הריון והפרעות אכילה)"}</Text>
-          <Box at={[41, 562, 165, 107]} style={{ background: "#e9f2fb", borderRadius: 16 }} />
-          <Art name="icon-people" />
-          <Text at={[41, 619, 165, 50]} size={16} color="#000">ליווי יחידות בפיקודים ובזרועות</Text>
+          <Box at={[110, 570, 230, 5]} style={line} />
+          <Box at={[110, 570, 5, 40]} style={line} />
+          <Box at={[335, 570, 5, 40]} style={line} />
+          <Box at={[218, 590, 197, 152]} style={{ background: "#e9f2fb", borderRadius: 16 }} />
+          <Art name="icon-hospital" move={[-9, 18]} />
+          <Text at={[220, 652, 193, 86]} size={16} color="#000">{"טיפול פרטני במרפאות\n(גסטרו, בריאטריה, הריון והפרעות אכילה)"}</Text>
+          <Box at={[28, 590, 180, 126]} style={{ background: "#e9f2fb", borderRadius: 16 }} />
+          <Art name="icon-people" move={[-3, 26]} />
+          <Text at={[30, 650, 176, 62]} size={16} color="#000">ליווי יחידות בפיקודים ובזרועות</Text>
         </>
       )}
-      <Tap at={[62, 354, 319, 79]} className={level === 0 ? "glow-box" : ""} disabled={level > 0} onClick={() => setLevel(1)} style={{ background: "#b9e0f2", borderRadius: 16 }}>
+      <Tap at={[40, 378, 359, 76]} className={level === 0 ? "glow-box" : ""} disabled={level > 0} onClick={() => setLevel(1)} style={{ background: "#b9e0f2", borderRadius: 16 }}>
         <Art name="emblem" at={[12, 8, 66, 64]} />
-        <Text as="span" at={[93, 0, 213, 79]} size={18} color="#000" align="start">{"ענף בריאות הצבא\nמפקדת קצין הרפואה הראשי"}</Text>
+        <Text as="span" at={[84, 0, 262, 76]} size={18} color="#000" align="start">{"ענף בריאות הצבא\nמפקדת קצין הרפואה הראשי"}</Text>
       </Tap>
       {level >= 1 && (
-        <Tap at={[62, 454, 326, 63]} className={level === 1 ? "glow-box" : ""} disabled={level > 1} onClick={() => setLevel(2)} style={{ background: "#098695", color: "#fff", borderRadius: 16, fontSize: 21, lineHeight: 1.15 }}>
+        <Tap at={[40, 470, 359, 82]} className={level === 1 ? "glow-box" : ""} disabled={level > 1} onClick={() => setLevel(2)} style={{ background: "#098695", color: "#fff", borderRadius: 16, fontSize: "calc(var(--f) * 21px)", lineHeight: 1.15 }}>
           מטה: תזונאית ראשית, רת״ח תזונת הלוחם, רת״ח תזונה מוסדית
         </Tap>
       )}
-      <Box at={[66, 696, 222, 84]} className="soft-bubble" style={{ "--tail": "185px" }} />
-      <Text at={[72, 706, 210, 64]} size={17} color="#000">צה&quot;ל פועל בתחום זה כ&quot;קופת חולים חמישית וגם כלשכת הבריאות&quot;.</Text>
-      <DoctorBust at={[288, 716, 143, 159]} />
+      <Box at={[26, 752, 262, 92]} className="soft-bubble" style={{ "--tail": "222px" }} />
+      <Text at={[32, 754, 250, 88]} size={17} color="#000">צה&quot;ל פועל בתחום זה כ&quot;קופת חולים חמישית וגם כלשכת הבריאות&quot;.</Text>
+      <DoctorBust at={[288, 735, 143, 159]} />
       <ArrowButton onClick={back} />
       {level === 2 && <NavyButton onClick={next}>המשך</NavyButton>}
     </>
@@ -234,36 +243,36 @@ function Structure({ next, back }) {
 function Knowledge({ next, back }) {
   const [opened, open] = useOpened();
   const groups = [
-    { text: "לוחמים ולוחמות", art: "figure-fighters", at: [316, 142, 78, 76], label: [297, 254, 115, 30], color: "#ffd3bd", size: 17 },
-    { text: "משרתים בעלי גורמי סיכון מטאבוליים", art: "figure-risk", at: [187, 140, 94, 74], label: [167, 239, 115, 61], color: "#c5d8ff", size: 16 },
-    { text: "משרתות בהריון", art: "figure-pregnant", label: [37, 254, 115, 30], color: "#fbdcf5", size: 17 },
+    { text: "לוחמים ולוחמות", art: "figure-fighters", at: [316, 128, 78, 76], move: [0, 0], label: [291, 238, 126, 80], color: "#ffd3bd", size: 17 },
+    { text: "משרתים בעלי גורמי סיכון מטאבוליים", art: "figure-risk", at: [174, 128, 94, 74], move: [0, 0], label: [158, 238, 126, 80], color: "#c5d8ff", size: 16 },
+    { text: "משרתות בהריון", art: "figure-pregnant", label: [25, 238, 126, 80], color: "#fbdcf5", size: 17 },
   ];
   return (
     <>
-      <Box at={[17, 37, 407, 832]} className="panel" />
-      <Title size={19}>צה״ל אחראי לבריאותם של אוכלוסיות מגוונות:</Title>
+      <Box at={[17, 37, 407, 857]} className="panel" />
+      <BigTitle y={48}>צה״ל אחראי לבריאותם של אוכלוסיות מגוונות:</BigTitle>
       {groups.map((group) => (
         <div key={group.text}>
-          <Art name={group.art} at={group.at} />
+          <Art name={group.art} at={group.at} move={group.move ?? [-6, -12]} />
           <Box at={group.label} style={{ background: group.color, borderRadius: 8 }} />
-          <Text at={group.label} size={group.size} color="#1c1c1c">{group.text}</Text>
+          <Text at={[group.label[0] + 7, group.label[1], group.label[2] - 14, group.label[3]]} size={group.size} color="#1c1c1c">{group.text}</Text>
         </div>
       ))}
-      <Title size={19} y={328}>לכן, תזונאי צה&quot;ל נדרשים לידע מקצועי רחב:</Title>
-      <Hint y={384}>לחצו על האוכל כדי לגלות</Hint>
+      <BigTitle y={330}>לכן, תזונאי צה&quot;ל נדרשים לידע מקצועי רחב:</BigTitle>
+      <Hint y={397}>לחצו על האוכל כדי לגלות</Hint>
       {KNOWLEDGE.map((row, index) => {
         const isOpen = opened.includes(index);
         return (
           <div key={row.title}>
-            <Tap at={[47, row.y, 344, 84]} label={isOpen ? row.title : `מנה ${index + 1}`} disabled={isOpen} onClick={() => open(index)} style={{ background: "#f5f8ff", borderRadius: 18 }}>
-              <Art name="plate" at={[10, 11, 96, 68]} />
-              <Art name="food" at={isOpen ? [12, 8, 90, 62] : [246, 8, 90, 62]} className="slide" />
+            <Tap at={[27, 440 + index * 150, 386, 140]} label={isOpen ? row.title : `מנה ${index + 1}`} disabled={isOpen} onClick={() => open(index)} style={{ background: "#f5f8ff", borderRadius: 18 }}>
+              <Art name="plate" at={[10, 36, 96, 68]} />
+              <Art name="food" at={isOpen ? [12, 33, 90, 62] : [280, 33, 90, 62]} className="slide" />
             </Tap>
             {isOpen && (
               <>
-                <Text as="h2" at={[152, row.y + 4, 220, 24]} size={19} color="#000" align="start">{row.title}</Text>
-                <Text at={[152, row.y + 28, 220, 54]} size={13} color="#000" align="start">{row.text}</Text>
-                <Check at={[132, row.y, 33, 34]} />
+                <Text as="h2" at={[144, 446 + index * 150, 256, 30]} size={20} color="#000" align="start">{row.title}</Text>
+                <Text at={[144, 476 + index * 150, 256, 100]} size={16} color="#000" align="start" style={{ justifyContent: "flex-start", paddingTop: 6 }}>{row.text}</Text>
+                <Check at={[112, 446 + index * 150, 33, 34]} />
               </>
             )}
           </div>
@@ -292,8 +301,8 @@ function Coats({ next, back }) {
             </Tap>
             {isOpen && (
               <>
-                <Text as="h2" at={[92, coat.y + 14, 263, 60]} size={24} color="#0e8a90">{coat.title}</Text>
-                <Text at={[94, coat.y + 78, 258, 200]} size={22} color="#0e8a90">{coat.text}</Text>
+                <Text as="h2" at={[88, coat.y + 8, 263, 72]} size={24} color="#0e8a90">{coat.title}</Text>
+                <Text at={[88, coat.y + 82, 266, 208]} size={22} color="#0e8a90">{coat.text}</Text>
                 <DoorPair name="coat-closed" picture={[46, coat.y - 1, 356, 304]} at={[46, coat.y - 1, 356, 304]} className="doors--coat" />
                 <Check at={[354, coat.y + 2, 48, 48]} />
               </>
@@ -311,7 +320,7 @@ function Duties({ next, back }) {
   const [opened, open] = useOpened();
   return (
     <>
-      <Box at={[17, 37, 407, 832]} className="panel" />
+      <Box at={[10, 26, 419, 872]} className="panel" />
       <Title size={24}>אוכלוסיות ייחודיות</Title>
       <Person name="person-fighter" at={[299, 131, 114, 132]} />
       <Label art="label-medium" at={[299, 266, 114, 40]}>לוחמות</Label>
@@ -319,18 +328,18 @@ function Duties({ next, back }) {
       <Label art="label-narrow" at={[164, 260, 120, 86]}>{"טבעונים/\nצמחונים"}</Label>
       <Person name="person-celiac" at={[34, 139, 114, 122]} />
       <Label art="label-medium" at={[34, 264, 114, 40]}>חולי צליאק</Label>
-      <Text at={[0, 354, 439, 55]} size={23} color={INK}>לרופא היחידה יש 3 תחומי אחראיות :</Text>
+      <Text at={[20, 354, 399, 55]} size={21} color={INK}>לרופא היחידה יש 3 תחומי אחראיות :</Text>
       <Hint y={418}>הפכו את הכרטיסיות כדי לגלות</Hint>
       {DUTIES.map((duty, index) => {
         const isOpen = opened.includes(index);
         return (
-          <Tap key={duty.title} at={[33, duty.y, 379, 120]} label={isOpen ? undefined : `כרטיסייה ${index + 1}`} disabled={isOpen} className={`flip ${isOpen ? "flip--open" : ""}`} onClick={() => open(index)}>
+          <Tap key={duty.title} at={[33, duty.y, 379, duty.height]} label={isOpen ? undefined : `כרטיסייה ${index + 1}`} disabled={isOpen} className={`flip ${isOpen ? "flip--open" : ""}`} onClick={() => open(index)}>
             <span className="abs flip__face">
-              <Art name="icon-tap" at={[166, 25, 48, 70]} />
+              <Art name="icon-tap" at={[166, duty.height / 2 - 35, 48, 70]} />
             </span>
             <span className="abs flip__face flip__face--back" aria-hidden={!isOpen}>
-              <Text as="span" at={[37, 8, 305, 42]} size={23} color="#213d47">{duty.title}</Text>
-              <Text as="span" at={[37, 54, 305, 46]} size={19} color="#213d47">{duty.text}</Text>
+              <Text as="span" at={[15, 6, 349, 40]} size={23} color="#213d47">{duty.title}</Text>
+              <Text as="span" at={[15, 48, 349, duty.height - 58]} size={19} color="#213d47">{duty.text}</Text>
             </span>
           </Tap>
         );
@@ -381,18 +390,18 @@ function Apple({ next, back }) {
   return (
     <>
       <Box at={[17, 37, 407, 862]} className="panel" />
-      <Title size={19}>מה מקבל המטופל במרפאת התזונה?</Title>
+      <BigTitle y={44}>מה מקבל המטופל במרפאת התזונה?</BigTitle>
       <Hint y={112}>לחצו על התפוח לגלות</Hint>
       {/* Every slice and every apple is ready in advance, so a tap shows it at once. */}
       <Group>
-        {count > 0 && <Text at={[16, 351, 407, 19]} size={19} color={INK}>הטיפול כולל:</Text>}
+        {count > 0 && <Text at={[16, 342, 407, 30]} size={19} color={INK}>הטיפול כולל:</Text>}
         {APPLE_SLICES.map((text, index) => {
           const y = 379 + index * 97;
           return (
             <div key={text} className={index < count ? "slice slice--shown" : "slice"} aria-hidden={index >= count}>
               <Art name="apple-slice" at={[39, y - 10, 356, 116]} />
-              <Box at={[134, y + 21, 200, 62]} style={{ background: "#fff3e1", borderRadius: 26 }} />
-              <Text at={[137, y + 21, 194, 62]} size={18} color={INK}>{text}</Text>
+              <Box at={[84, y + 14, 252, 78]} style={{ background: "#fff3e1", borderRadius: 26 }} />
+              <Text at={[88, y + 14, 244, 78]} size={18} color={INK}>{text}</Text>
               <Box at={[341, y + 33, 36, 36]} style={{ background: "#fffcf6", borderRadius: "50%" }} />
               <Text at={[341, y + 33, 36, 36]} size={20} color="#ac1d00">{index + 1}</Text>
             </div>

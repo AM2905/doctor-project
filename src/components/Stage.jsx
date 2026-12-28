@@ -36,7 +36,7 @@ function Stage({ children }) {
           width,
           transform: `scale(${scale}, ${scaleY})`,
           "--k": k,
-          "--f": Math.min(1.12, Math.sqrt(k)),
+          "--f": `calc(var(--text) * ${Math.min(1.12, Math.sqrt(k))})`,
           "--g": Math.min(1.2, k),
         }}
       >

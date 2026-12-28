@@ -27,7 +27,7 @@ function Window({ app, closing, children, onClose }) {
         <Box at={[20, 104, 405, 844]} className="window">
           <Box at={[0, 0, 399, 56]} style={{ background: app.color, borderBottom: `4px solid ${app.border}` }} />
         </Box>
-        <Text as="h1" at={[80, 104, 285, 59]} size={25} color="#fff" align="start">{app.title}</Text>
+        <Text as="h1" at={[72, 104, 291, 59]} size={app.title.length > 18 ? 21 : 25} color="#fff" align="start">{app.title}</Text>
         <Art name="icon-clipboard" />
         {children}
         <CloseButton at={[33, 116, 34, 33]} onClick={onClose} />
@@ -121,13 +121,13 @@ function StepsWindow({ app, closing, onClose, onFinish }) {
           ))}
         </Box>
         <div className="abs untouchable">
-          <Text at={[98, 175, 242, 30]} size={20} color="#000">
-            <span style={{ fontSize: 25 }}>{app.step} {index + 1}</span> מתוך {app.steps.length}
+          <Text at={[98, 170, 242, 38]} size={20} color="#000">
+            <span style={{ fontSize: "calc(var(--text) * 25px)" }}>{app.step} {index + 1}</span> מתוך {app.steps.length}
           </Text>
           <Text at={[30, 205, 387, 38]} size={20} color="#009cea">גללו למטה בשביל ללמוד</Text>
           <div key={index} className="fade-in">
-            <Text as="h2" at={[50, 262, 339, 80]} size={app.id === "process" ? 33 : 27} color="#000">{step.title}</Text>
-            <Text at={[64, 350, 317, 230]} size={26} color="#000">{step.text}</Text>
+            <Text as="h2" at={[46, 242, 334, 62]} size={app.id === "process" ? 33 : 27} color="#000">{step.title}</Text>
+            <Text at={[46, 306, 334, 284]} size={26} color="#000">{step.text}</Text>
           </div>
         </div>
         {index > 0 && <Tap at={[352, 690, 70, 116]} label="לשלב הקודם" onClick={() => go(-1)} />}
@@ -168,14 +168,14 @@ function LabWindow({ app, closing, onClose, onFinish }) {
 
   return (
     <Window app={app} closing={closing} onClose={onClose}>
-      <Text as="h2" at={[63, 200, 317, 36]} size={27} color="#000">חשוב להפנות לבדיקות דם!</Text>
+      <Text as="h2" at={[24, 192, 396, 42]} size={27} color="#000">חשוב להפנות לבדיקות דם!</Text>
       <Text at={[27, 235, 387, 38]} size={20} color="#009cea">לחצו על הכרטיסייה כדי ללמוד</Text>
       {LAB_CARDS.map((card, i) => {
         const place = (i - index + total) % total; // 0 front, 1 left, 2 right
         return (
           <Tap
             key={card.title}
-            at={[90, 320, 265, 458]}
+            at={[76, 284, 291, 500]}
             className={`flip-card flip-card--${place} ${leaving === i ? "flip-card--leaving" : ""}`}
             style={{ background: card.background }}
             disabled={place !== 0}
@@ -183,14 +183,14 @@ function LabWindow({ app, closing, onClose, onFinish }) {
             onClick={next}
           >
             <span className="flip-card__text">
-              <Text as="span" at={[31, 20, 203, 112]} size={29} color={card.titleColor}>{card.title}</Text>
-              <Text as="span" at={[20, 140, 225, 300]} size={26} color={card.color}>{card.text}</Text>
+              <Text as="span" at={[12, 16, 267, 132]} size={29} color={card.titleColor}>{card.title}</Text>
+              <Text as="span" at={[12, 152, 267, 336]} size={26} color={card.color}>{card.text}</Text>
             </span>
           </Tap>
         );
       })}
       {LAB_CARDS.map((item, dot) => (
-        <Box key={item.title} at={[238 - dot * 19, 795, 14, 14]} keep style={{ borderRadius: "50%", background: dot === index ? "#f8a9a9" : "#b3b3b3" }} />
+        <Box key={item.title} at={[238 - dot * 19, 806, 14, 14]} keep style={{ borderRadius: "50%", background: dot === index ? "#f8a9a9" : "#b3b3b3" }} />
       ))}
       {seen === total && <NavyButton at={[35, 877, 165, 57]} onClick={onFinish}>המשך</NavyButton>}
     </Window>
@@ -230,7 +230,7 @@ function HowToRefer() {
   return (
     <main className="page-in">
       <Wood />
-      <Text as="h1" at={[1, 123, 439, 42]} size={31} color="#363636">איך מפנים בפועל?</Text>
+      <Text as="h1" at={[1, 116, 439, 48]} size={31} color="#363636">איך מפנים בפועל?</Text>
       <Text at={[28, 164, 387, 38]} size={20} color="#009cea">לחצו על האפליקציות בשביל ללמוד</Text>
       <Group grow center={560}>
         <Art name="monitor" />
@@ -260,7 +260,7 @@ function HowToRefer() {
       {showIntro && (
         <Modal at={[22, 149, 397, 670]} label="איך מפנים?" onClose={() => setShowIntro(false)}>
           <Person name="doctor-think" />
-          <Text at={[54, 446, 326, 130]} size={25} color="#000">
+          <Text at={[44, 432, 350, 148]} size={25} color="#000">
             משרתים בחובה <span style={{ color: "#56baf1" }}>וגם בקבע</span> העונים על הקריטריונים להפנייה נדרשים בהפניה מהרופא המטפל!
           </Text>
           <Box at={[45, 581, 354, 127]} className="note-box" />

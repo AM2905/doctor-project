@@ -23,10 +23,10 @@ export function OpenScreen() {
       <Backdrop name="open-scene" top={168} height={827} focus="50% 20%" />
       <Art name="open-wave" at={[-16, -49, 457, 392]} stretch />
       <Art name="cloud" at={[18, 15, 125, 72]} />
-      <Text at={[41, 34, 79, 29]} size={13} color="#007989">מערך התזונה</Text>
-      <Text at={[18, 50, 125, 29]} size={14} color="#007989">ענף בהר”צ</Text>
-      <Text as="h1" at={[0, 96, 439, 143]} size={57} color="#e9f2fd">תזונה כחלק מהטיפול</Text>
-      <Text at={[0, 243, 437, 55]} size={20} color="#fbfcff">
+      <Text at={[18, 29, 125, 24]} size={13} color="#007989">מערך התזונה</Text>
+      <Text at={[18, 52, 125, 24]} size={14} color="#007989">ענף בהר”צ</Text>
+      <Text as="h1" at={[0, 88, 439, 154]} size={57} color="#e9f2fd" style={{ lineHeight: 1.1 }}>תזונה כחלק מהטיפול</Text>
+      <Text at={[0, 248, 437, 62]} size={20} color="#fbfcff">
         {"מדריך לרופא לזיהוי, הערכה\nוהפניה לטיפול תזונתי"}
       </Text>
       <Tap at={[73, 662, 294, 65]} className="pill-button" onClick={() => navigate("/entrance")}>
